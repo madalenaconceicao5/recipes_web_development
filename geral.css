@@ -1,0 +1,107 @@
+:root {
+    --ingredients_color: #9EAFDB;
+    --recipes_color: #DBC19E;
+    --selected_card_ingredient: #9EAFDB, 0.30;
+    --selected_card_recipe: #DBC19E, 0.30;
+    --typography: #000000;
+    --w_typhography: #FFFFFF;
+    --logout: #77664F;
+}
+
+.button {
+    width: fit-content;
+    padding: 0.5vw 1vw;
+    color: var(--typography);
+    border-radius: 2vw;
+    border: none;
+}
+
+.card {
+    width: 10vw;
+    height: 25vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    align-items: center;
+    border-style: solid;
+    background-color: transparent;
+    border-radius: 2vw;
+}
+
+#header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    p {
+        color: var(--logout);
+    }
+
+    #user {
+        display: flex;
+        flex-direction: row;
+        gap: 1vw;
+
+        #logout {
+            background-color: var(--logout);
+            color: var(--w_typhography);
+        }
+    }
+
+}
+
+#filters {
+    display: flex;
+    flex-direction: row;
+    gap: 1vw;
+
+    .filter_ingredient {
+        border-style: solid;
+        background-color: transparent;
+        border-color: var(--ingredients_color);
+    }
+
+    .filter_ingredient.selected {
+        background-color: var(--ingredients_color);
+    }
+
+    .filter_recipe {
+        border-style: solid;
+        background-color: transparent;
+        border-color: var(--recipes_color);
+    }
+
+    .filter_recipe.selected {
+        background-color: var(--recipes_color);
+    }
+}
+
+#cards {
+    display: flex;
+    flex-direction: row;
+    gap: 1vw;
+
+    .card_ingredients {
+        border-color: var(--ingredients_color);
+    }
+
+    .card_ingredients.selected {
+        background-color: var(--selected_card_ingredient);
+    }
+
+     .card_recipes {
+        border-color: var(--recipes_color);
+    }
+
+    .card_recipes.selected {
+        background-color: var(--selected_card_recipe);
+    }
+}
+
+#create_recipes_button {
+    background-color: var(--logout);
+    color: var(--w_typhography);
+    position: absolute;
+    bottom: 2vh;
+    right: 2vh;
+}
