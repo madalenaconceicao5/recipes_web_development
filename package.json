@@ -1,0 +1,11 @@
+{
+    "name": "what2cook",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "server": "node server/js/server.js"
+    },
+    "dependencies": {
+    "mongodb": "^6.0.0"
+    }
+}
