@@ -1,9 +1,13 @@
 :root {
     --text-color: #000000;
+    --text-button-color: #FFF;
 
     --background-color: #ffffff;
 
     --card-color: #DBC19E;
     --card-radius: 18px;
+
+    --button-color: #77664F;
+    --button-hover: #564A39;
 
 }

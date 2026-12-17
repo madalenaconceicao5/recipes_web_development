@@ -1,7 +1,5 @@
-/* Estilos só do login/signup. Tudo dentro de .auth para não colidir com a página principal. */
 .auth {
-    --auth-card: #dbc1a0;
-    --auth-button: #7a6a55;
+    color: var(--card-color);
     max-width: 440px;
     margin: 0 auto;
     padding: 40px 20px 56px;
@@ -13,7 +11,7 @@
         margin: 0 auto 40px;
         padding: 4px;
         border-radius: 999px;
-        background: var(--auth-card);
+        background: var(--card-color);
     }
 
     .tab {
@@ -21,21 +19,20 @@
         border: none;
         border-radius: 999px;
         background: transparent;
-        color: var(--auth-button);
-        font: inherit;
+        color: var(--card-color);
         font-size: 0.85rem;
         cursor: pointer;
     }
 
     .tab[aria-selected="true"] {
-        background: var(--auth-button);
-        color: #fff;
+        background: var(--button-color);
+        color: var(--text-button-color);
     }
 
     .tab:focus-visible,
     .card input:focus-visible,
     .card button:focus-visible {
-        outline: 3px solid var(--auth-button);
+        outline: 3px solid var(--button-color);
         outline-offset: 2px;
     }
 
@@ -53,13 +50,12 @@
         min-height: 258px;
         padding: 34px 29px 24px;
         border-radius: 24px;
-        background: var(--auth-card);
+        background: var(--card-color);
     }
 
     .card label {
         display: block;
         margin-bottom: 24px;
-        font: 0.75rem Arial, Helvetica, sans-serif;
         padding-left: 7px;
     }
 
@@ -73,7 +69,6 @@
         border: none;
         border-radius: 10px;
         background: #fff;
-        font: 0.9rem inherit;
     }
 
     .card button {
@@ -81,15 +76,14 @@
         padding: 9px 14px;
         border: none;
         border-radius: 999px;
-        background: var(--auth-button);
+        background: var(--button-color);
         color: #fff;
-        font: inherit;
         font-size: 0.8rem;
         cursor: pointer;
     }
 
     .card button:hover:not(:disabled) {
-        background: #5f523f;
+        background: var(--button-hover);
     }
 
     .card button:disabled {
