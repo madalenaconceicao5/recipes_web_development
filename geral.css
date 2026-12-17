@@ -201,6 +201,10 @@ body {
 			background-color: transparent;
 			border: none;
 		}
+
+		#arrowBack{
+			opacity: 0;
+		}
 	}
 
 	#calendarDays {
