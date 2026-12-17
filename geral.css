@@ -44,7 +44,7 @@ body {
 	flex-direction: row;
 	gap: 1vh;
 	align-self: flex-start;
-	margin-top: 28vh;
+	margin-top: 30vh;
 
 	.button {
 		background-color: transparent;
@@ -107,7 +107,7 @@ body {
 #content {
 	display: flex;
 	flex-direction: column;
-	gap: 1vh;
+	gap: 2vh;
 
 	#filters {
 		display: flex;
@@ -143,6 +143,20 @@ body {
 
 		.cardIngredients {
 			border-color: var(--ingredients_color);
+			position: relative;
+		}
+
+		.cardRecipes {
+			border-color: var(--recipes_color-);
+			position: relative;
+		}
+
+		#rings {
+			position: absolute;
+			top: -1.2vh;
+			height: 2vh;
+			width: auto;
+
 		}
 
 		.cardIngredients.selected {
