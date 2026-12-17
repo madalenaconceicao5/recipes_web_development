@@ -9,37 +9,46 @@
 </head>
 
 <body>
-    <div id="header">
-        <p id="logo">What to cook</p>
-        <div id="user">
-            <button id="logout" class="button">Logout</button>
-            <img src="user.webp">
+    <div id="state">
+        <div id="state_recipes" class="button">
+            <p>Recipes</p>
+        </div>
+        <div id="state_ingredients" class="button selected">
+            <p>Ingredients</p>
         </div>
     </div>
 
-    <div id="content">
-        <h1 id="title">Ingredients</h1>
-        <div id="filters">
-            <button class="filter_ingredient button">all</button>
-        </div>
-        <div id="results">
-            <div id="state">
-                <div id="state_ingredients" class="button"></div>
-                <div id="state_recipes" class="button"></div>
-            </div>
-            <div id="cards">
-                <div class="card_ingredients card">
-                   <img src="" alt="">
-                   <p class="ingridient_name">name</p> 
-                </div>
-                <div class="card_ingredients card">
-                   <img src="" alt="">
-                   <p class="ingridient_name">name</p> 
-                </div>
+    <div id="main_column">
+        <div id="header">
+            <p id="logo">What to cook</p>
+            <div id="user">
+                <button id="logout" class="button">Logout</button>
+                <img id="user_icon" src="webp/user_icon.webp">
             </div>
         </div>
-    </div>
 
-    <button id="create_recipes_button" class="button">Create recipes</button>
+        <div id="content">
+            <h1 id="title">Ingredients</h1>
+            <div id="filters">
+                <button class="filter_ingredient filter button">all</button>
+            </div>
+            <div id="results">
+                <div id="cards">
+                    <button class="card_ingredients card">
+                        <img src="" alt="">
+                        <p class="ingridient_name">name</p>
+                    </button>
+                    <button class="card_ingredients card">
+                        <img src="" alt="">
+                        <p class="ingridient_name">name</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <a id="create_recipes_button" class="button" href="recipes.html">Create recipes</a>
+    </div>
+    <script src="geral.js"></script>
 </body>
+
 </html>
