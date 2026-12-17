@@ -1,39 +1,16 @@
 <!DOCTYPE html>
-<!-- Só para testares o login sozinho. NÃO é para entregar: o index.html é do teu colega. -->
-<html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What2Cook (dev)</title>
-  <link rel="stylesheet" href="css/auth.css">
+  <title>What2Cook</title>
   <link rel="stylesheet" href="css/root.css">
-
 </head>
-<body style="font-family: system-ui, sans-serif">
-  <h1 style="text-align:center;font-size:1rem;color:#8b7b64">What2Cook</h1>
+
+<body>
+  <h1>What2Cook</h1>
   <div id="auth-view"></div>
   <div id="main-view" hidden>
     <p id="welcome"></p>
-    <button id="logout">Logout</button>
   </div>
 
-  <script type="module">
-    import { show, logout } from "./js/auth.js";
-    const authView = document.getElementById("auth-view");
-    const mainView = document.getElementById("main-view");
-
-    document.addEventListener("auth:success", (e) => {
-      authView.hidden = true;
-      mainView.hidden = false;
-      document.getElementById("welcome").textContent = "Olá, " + e.detail.email + "!";
-    });
-    document.addEventListener("auth:logout", () => {
-      mainView.hidden = true;
-      authView.hidden = false;
-      show(authView);
-    });
-    document.getElementById("logout").onclick = logout;
-    show(authView);
-  </script>
 </body>
 </html>

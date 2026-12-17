@@ -4,7 +4,6 @@
     --background-color: #ffffff;
 
     --card-color: #DBC19E;
-    --card-border: 1px solid color-mix(in srgb, var(--outline-color) 35%, transparent);
     --card-radius: 18px;
 
 }
