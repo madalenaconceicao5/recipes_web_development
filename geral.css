@@ -1,107 +1,169 @@
 :root {
-    --ingredients_color: #9EAFDB;
-    --recipes_color: #DBC19E;
-    --selected_card_ingredient: #9EAFDB, 0.30;
-    --selected_card_recipe: #DBC19E, 0.30;
-    --typography: #000000;
-    --w_typhography: #FFFFFF;
-    --logout: #77664F;
+	--ingredients_color: #9EAFDB;
+	--recipes_color: #DBC19E;
+	--selected_card_ingredient: #E2E8F5;
+	--selected_card_recipe: #F5EDE2;
+	--typography: #000000;
+	--w_typhography: #FFFFFF;
+	--logout: #77664F;
+}
+
+body {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	gap: 1vw;
 }
 
 .button {
-    width: fit-content;
-    padding: 0.5vw 1vw;
-    color: var(--typography);
-    border-radius: 2vw;
-    border: none;
+	width: fit-content;
+	padding: 0.5vw 1vw;
+	color: var(--typography);
+	border-radius: 2vw;
+	border-width: 0.3vw;
+	border: none;
 }
 
 .card {
-    width: 10vw;
-    height: 25vh;
-    display: flex;
-    flex-direction: column;
-    gap: 1vh;
-    align-items: center;
-    border-style: solid;
-    background-color: transparent;
-    border-radius: 2vw;
+	width: 10vw;
+	height: 25vh;
+	display: flex;
+	flex-direction: column;
+	gap: 1vh;
+	align-items: center;
+	border-style: solid;
+	background-color: transparent;
+	border-radius: 2vw;
+	border-width: 0.3vw;
+
+}
+
+#state {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	display: flex;
+	flex-direction: row;
+	gap: 1vh;
+	align-self: flex-start;
+	margin-top: 28vh;
+
+	.button {
+		background-color: transparent;
+		width: auto;
+		border-style: solid;
+		border-radius: 0 2vw 2vw 0;
+		padding: 1vw;
+
+		p {
+			margin: 0;
+		}
+	}
+
+	#state_ingredients {
+		border-color: var(--ingredients_color);
+
+		&.selected {
+			background-color: var(--ingredients_color);
+		}
+	}
+
+	#state_recipes {
+		border-color: var(--recipes_color);
+
+		&.selected {
+			background-color: var(--recipes_color);
+		}
+	}
 }
 
 #header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
 
-    p {
-        color: var(--logout);
-    }
+	p {
+		color: var(--logout);
+	}
 
-    #user {
-        display: flex;
-        flex-direction: row;
-        gap: 1vw;
+	#user {
+		display: flex;
+		flex-direction: row;
+		gap: 1vw;
 
-        #logout {
-            background-color: var(--logout);
-            color: var(--w_typhography);
-        }
-    }
+		#logout {
+			background-color: var(--logout);
+			color: var(--w_typhography);
+		}
+
+		#user_icon {
+			width: 3vw;
+			height: auto;
+			object-fit: contain;
+		}
+	}
 
 }
 
-#filters {
-    display: flex;
-    flex-direction: row;
-    gap: 1vw;
+#content {
+	display: flex;
+	flex-direction: column;
+	gap: 1vh;
 
-    .filter_ingredient {
-        border-style: solid;
-        background-color: transparent;
-        border-color: var(--ingredients_color);
-    }
+	#filters {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 1vw;
 
-    .filter_ingredient.selected {
-        background-color: var(--ingredients_color);
-    }
+		.filter_ingredient {
+			border-style: solid;
+			background-color: transparent;
+			border-color: var(--ingredients_color);
+		}
 
-    .filter_recipe {
-        border-style: solid;
-        background-color: transparent;
-        border-color: var(--recipes_color);
-    }
+		.filter_ingredient.selected {
+			background-color: var(--ingredients_color);
+		}
 
-    .filter_recipe.selected {
-        background-color: var(--recipes_color);
-    }
-}
+		.filter_recipe {
+			border-style: solid;
+			background-color: transparent;
+			border-color: var(--recipes_color);
+		}
 
-#cards {
-    display: flex;
-    flex-direction: row;
-    gap: 1vw;
+		.filter_recipe.selected {
+			background-color: var(--recipes_color);
+		}
+	}
 
-    .card_ingredients {
-        border-color: var(--ingredients_color);
-    }
+	#cards {
+		display: flex;
+		flex-direction: row;
+		gap: 1vw;
 
-    .card_ingredients.selected {
-        background-color: var(--selected_card_ingredient);
-    }
+		.card_ingredients {
+			border-color: var(--ingredients_color);
+		}
 
-     .card_recipes {
-        border-color: var(--recipes_color);
-    }
+		.card_ingredients.selected {
+			background-color: var(--selected_card_ingredient);
+		}
 
-    .card_recipes.selected {
-        background-color: var(--selected_card_recipe);
-    }
+		.card_recipes {
+			border-color: var(--recipes_color);
+		}
+
+		.card_recipes.selected {
+			background-color: var(--selected_card_recipe);
+		}
+	}
 }
 
 #create_recipes_button {
-    background-color: var(--logout);
-    color: var(--w_typhography);
-    position: absolute;
-    bottom: 2vh;
-    right: 2vh;
+	background-color: var(--recipes_color);
+	color: var(--typhography);
+	position: absolute;
+	bottom: 2vh;
+	right: 2vh;
+	text-decoration: none;
 }
