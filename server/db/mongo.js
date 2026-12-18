@@ -24,8 +24,8 @@ export async function populate() {
     const accounts = database.collection('account')
     await accounts.deleteMany({})
     await accounts.insertOne({
-        email: 'ana@example.com',
-        password: await auth.hashPassword('ana325'),
+        email: 'what2cook@example.com',
+        password: await auth.hashPassword('what2cook'),
     })
     return
 }

@@ -27,11 +27,8 @@ async function main() {
             { upsert: true },
         )
 
-        console.log(
-            result.upsertedCount
-                ? "Demo account created (ana@example.com)."
-                : "Demo account already exists (ana@example.com).",
-        )
+        console.log(result.upsertedCount ? "Inserted: yes." : "Inserted: no.")
+
     } finally {
         await mongo.close()
     }
