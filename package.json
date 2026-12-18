@@ -2,10 +2,16 @@
     "name": "what2cook",
     "version": "1.0.0",
     "private": true,
+    "main": "client/js/app.js",
     "scripts": {
-        "server": "node server/js/server.js"
+        "start": "electron .",
+        "server": "node server/js/server.js",
+        "seed": "node server/js/init.js"
     },
     "dependencies": {
-    "mongodb": "^6.0.0"
+        "mongodb": "^6.0.0"
+    },
+    "devDependencies": {
+        "electron": "^45.7.0"
     }
 }
