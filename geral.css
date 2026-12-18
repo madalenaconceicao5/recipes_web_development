@@ -36,7 +36,6 @@ body {
 
 	.button {
 		background-color: transparent;
-		width: auto;
 		border-style: solid;
 		border-radius: 0 2vw 2vw 0;
 		padding: 1vw;
@@ -63,74 +62,104 @@ body {
 	}
 }
 
-#header {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
+#mainColumn {
+	position: relative;
 
-	p {
-		color: var(--logout);
-	}
-
-	#user {
+	#header {
 		display: flex;
 		flex-direction: row;
-		gap: 1vw;
+		justify-content: space-between;
+		align-items: center;
 
-		#logout {
-			background-color: var(--logout);
-			color: var(--white-typhography);
+		p {
+			color: var(--logout);
 		}
 
-		#userIcon {
-			width: 3vw;
-			height: auto;
-			object-fit: contain;
+		#user {
+			display: flex;
+			flex-direction: row;
+			gap: 1vw;
+
+			#logout {
+				background-color: var(--logout);
+				color: var(--white-typhography);
+			}
+
+			#userIcon {
+				width: 3vw;
+				height: auto;
+				object-fit: contain;
+			}
 		}
+
 	}
 
-}
-
-#content {
-	display: flex;
-	flex-direction: column;
-	gap: 2vh;
-
-	#filters {
+	#content {
 		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
-		gap: 1vw;
+		flex-direction: column;
+		gap: 2vh;
 
-		.filterIngredient {
-			border-style: solid;
-			background-color: transparent;
-			border-color: var(--ingredients-color);
+		#filters {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 1vw;
+
+			.filterIngredient {
+				border-style: solid;
+				background-color: transparent;
+				border-color: var(--ingredients-color);
+			}
+
+			.filterIngredient.selected {
+				background-color: var(--ingredients-color);
+			}
+
+			.filterRecipe {
+				border-style: solid;
+				background-color: transparent;
+				border-color: var(--recipes-color);
+			}
+
+			.filterRecipe.selected {
+				background-color: var(--recipes-color);
+			}
 		}
 
-		.filterIngredient.selected {
-			background-color: var(--ingredients-color);
+		#cardDivRecipes {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 1vw;
+
+			.cardRecipes {
+				border-color: var(--recipes-color);
+				position: relative;
+			}
+
+			.cardRecipes.selected {
+				background-color: var(--selected-card-recipe);
+			}
+
 		}
 
-		.filterRecipe {
-			border-style: solid;
-			background-color: transparent;
-			border-color: var(--recipes-color);
-		}
+		#cardDivIngredients {
+			display: flex;
+			flex-direction: row;
+			gap: 1vw;
 
-		.filterRecipe.selected {
-			background-color: var(--recipes-color);
-		}
-	}
+			.cardIngredients {
+				width: 10vw;
+				border-color: var(--ingredients-color);
+				position: relative;
+			}
 
-	#cards {
-		display: flex;
-		flex-direction: row;
-		gap: 1vw;
+			.cardIngredients.selected {
+				background-color: var(--selected-card-ingredient);
+			}
+
+		}
 
 		.card {
-			width: 10vw;
 			height: 25vh;
 			display: flex;
 			flex-direction: column;
@@ -143,35 +172,23 @@ body {
 			font-family: "Itim", cursive;
 		}
 
-		.cardIngredients {
-			border-color: var(--ingredients-color);
-			position: relative;
-		}
-
-		.cardRecipes {
-			border-color: var(--recipes-color-);
-			position: relative;
-		}
-
 		#rings {
 			position: absolute;
 			top: -1.2vh;
 			height: 2vh;
 			width: auto;
-
 		}
+	}
 
-		.cardIngredients.selected {
-			background-color: var(--selected-card-ingredient);
-		}
-
-		.cardRecipes {
-			border-color: var(--recipes-color);
-		}
-
-		.cardRecipes.selected {
-			background-color: var(--selected-card-recipe);
-		}
+	#fade {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 22vh;
+		z-index: 999;
+		pointer-events: none;
+		background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
 	}
 }
 
@@ -184,14 +201,14 @@ body {
 	text-decoration: none;
 }
 
-
 #calendar {
 	display: flex;
 	flex-direction: column;
 	gap: 2vh;
+	width: 49vw;
 
 	#calendarHeader {
-		width: 50vw;
+		width: auto;
 		display: flex;
 		flex-direction: row;
 		justify-content: space-between;
@@ -202,19 +219,20 @@ body {
 			border: none;
 		}
 
-		#arrowBack{
+		#arrowBack {
 			opacity: 0;
 		}
 	}
 
 	#calendarDays {
-		height: fit-content;
+		min-height: 85vh;
 		display: grid;
 		grid-template-columns: repeat(5, 1fr);
+		align-content: start;
 		gap: 1vw;
 
 		.day {
-			height: 15vh;
+			height: 9vh;
 			width: auto;
 			position: relative;
 			border-style: solid;
@@ -228,6 +246,10 @@ body {
 				right: 0.7vw;
 				margin: 0;
 			}
+		}
+
+		.day.current {
+			border-color: var(--logout);
 		}
 	}
 }

@@ -11,6 +11,7 @@ const monthNames = [
 ]
 
 let now = new Date()
+let currentDay = now.getDay()
 let currentMonth = now.getMonth()
 let currentYear = now.getFullYear()
 let month = currentMonth
@@ -35,6 +36,7 @@ async function main() {
         monthTotalDays = new Date(year, month + 1, 0).getDate()
 
         daysArray = []
+        /*ver se posso ter 2 vezes day neste tipo de iteracao !!!!!!!!!!!!!!!!!!!!!!!!!!!*/
         for (let day = 1; day <= monthTotalDays; day++) {
             daysArray.push(day)
         }
@@ -56,6 +58,10 @@ async function main() {
                 dayNumber.className = "number"
                 dayNumber.textContent = day
 
+                if (day === currentDay && month === currentMonth && year === currentYear) {
+                    dayDiv.classList.add("current")
+                }
+
                 dayDiv.appendChild(dayNumber)
                 calendarDays.appendChild(dayDiv)
             }
@@ -71,7 +77,7 @@ async function main() {
             return
         }
 
-        arrowBack.style.opacity = "100%"
+        arrowBack.style.opacity = "1"
         month--
         if (month < 0) {
             month = 11

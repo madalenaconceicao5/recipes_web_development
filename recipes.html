@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <div id="mainColumn" style="min-height: 97vh; border-right: 0.5vw solid var(--logout);">
+    <div id="mainColumn" style="width: 43vw; padding-right: 0.5vw; border-right: 0.5vw solid var(--logout);">
         <div id="header">
             <p id="logo">What2Cook</p>
             <div id="user">
@@ -38,7 +38,27 @@
             </div>
             <div id="results">
 
-                <div id="cards">
+                <div id="cardDivRecipes">
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
                     <button class="cardRecipes card">
                         <img id="rings" src="webp/rings_recipes.webp">
                         <img src="" alt="">
@@ -52,6 +72,8 @@
                 </div>
             </div>
         </div>
+
+        <div id="fade"></div>
     </div>
 
     <div id="calendar">
@@ -65,9 +87,8 @@
         </div>
     </div>
 
-    <script
-     src="geral.js"></script>
-     <script src="calendar.js"></script>
+    <script src="geral.js"></script>
+    <script src="calendar.js"></script>
 </body>
 
 </html>
