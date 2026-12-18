@@ -2,15 +2,10 @@ import mongodb from 'mongodb'
 import auth from '../js/auth.js'
 
 const DB = 'what2cook'
-let client = null
+const client = new mongodb.MongoClient('mongodb://localhost:3333')
 
 export async function connect() {
-    if (!client) {
-        const newClient = new mongodb.MongoClient('mongodb://localhost:3333')
-        await newClient.connect()
-        client = newClient
-        console.log('Connect to MongoDB')
-    }
+    await client.connect()
     return client.database(DB)
 }
 
@@ -20,8 +15,7 @@ export function getDb() {
 }
 
 export async function close() {
-    await client?.close()
-    client = null
+    await client.close()
 }
 
 export async function populate() {
