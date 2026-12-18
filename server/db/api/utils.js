@@ -9,15 +9,14 @@ const LIMIT_IDS = 50
 
 const FRACTIONS = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 }
 const UNITS = ['g', 'kg', 'mg', 'ml', 'l', 'dl', 'cl', 'tsp', 'tbsp', 'cup', 'cups', 'oz', 'lb',
-    'pinch', 'clove', 'cloves', 'slice', 'slices', 'can', 'colher', 'colheres',
-    'chávena', 'chávenas', 'dente', 'dentes', 'fatia', 'fatias', 'pitada']
+    'pinch', 'clove', 'cloves', 'slice', 'slices', 'can']
 
 
 export const imageOf = (recipe) => recipe.recipeImages?.[0]?.image?.location ?? ''
 export const typeOf = (recipe) => recipe.recipeLabels?.[0]?.label?.title ?? recipe.folder ?? 'main'
 
 export async function loadRecipes(email, password, limit = 50) {
-    if (!email || !password) throw new Error('Define RECIPESAGE_EMAIL e RECIPESAGE_PASSWORD')
+    if (!email || !password) throw new Error('Need to define RECIPESAGE_EMAIL and RECIPESAGE_PASSWORD')
 
     const { token } = await recipeSageFetch(ENDPOINTS.login, {
         method: 'POST',
@@ -51,7 +50,7 @@ export function getIngredient(line) {
     const unitResult = text.match(/^(\p{L}+)\.?\s*/u)
     if (unitResult && UNITS.includes(unitResult[1].toLowerCase())) {
         unit = unitResult[1].toLowerCase()
-        text = text.slice(unitResult[0].length).replace(/^(de|of)\s+/i, '')
+        text = text.slice(unitResult[0].length).replace(/^(of)\s+/i, '')
     }
 
     const name = text.split(',')[0].replace(/\(.*?\)/g, '').trim().toLowerCase()
