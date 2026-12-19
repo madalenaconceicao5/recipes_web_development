@@ -36,12 +36,6 @@ const TEMPLATE = `
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
 
-function loginDone(email) {
-    document.dispatchEvent(
-        new CustomEvent("auth:success", { detail: { email } }),
-    );
-}
-
 export async function logout() {
     try {
         await api("/api/logout", "POST");
@@ -129,4 +123,10 @@ async function api(path, method = "GET", body) {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Server error.");
     return data;
+}
+
+function loginDone(email) {
+    document.dispatchEvent(
+        new CustomEvent("auth:success", { detail: { email } }),
+    );
 }
