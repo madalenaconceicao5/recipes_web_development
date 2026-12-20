@@ -8,6 +8,9 @@ const DEMO_ACCOUNT = {
     password: "what2cook",
 }
 
+const RECIPESAGE_EMAIL = process.env.RECIPESAGE_EMAIL
+const RECIPESAGE_PASSWORD = process.env.RECIPESAGE_PASSWORD
+
 async function main() {
     const mongo = new MongoClient(MONGO_URL)
 
@@ -27,6 +30,16 @@ async function main() {
             { upsert: true },
         )
 
+        if (RECIPESAGE_EMAIL && RECIPESAGE_PASSWORD) {
+            const { loadRecipes } = await import("../db/api/utils.js")
+            const recipes = await loadRecipes(RECIPESAGE_EMAIL, RECIPESAGE_PASSWORD)
+
+            const recipesCol = database.collection("recipes")
+            await recipesCol.deleteMany({})
+            if (recipes.length > 0) {
+                await recipesCol.insertMany(recipes)
+            }
+        }
 
     } finally {
         await mongo.close()
