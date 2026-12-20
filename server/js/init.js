@@ -4,8 +4,8 @@ const { hashPassword, initAuth } = require("./auth")
 const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:3333"
 const DB_NAME = "what2cook"
 const DEMO_ACCOUNT = {
-    email: "ana@example.com",
-    password: "ana325",
+    email: "what2cook@example.com",
+    password: "what2cook",
 }
 
 async function main() {
@@ -27,7 +27,6 @@ async function main() {
             { upsert: true },
         )
 
-        console.log(result.upsertedCount ? "Inserted: yes." : "Inserted: no.")
 
     } finally {
         await mongo.close()
