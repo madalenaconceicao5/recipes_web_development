@@ -1,25 +1,19 @@
-const { MongoClient } = require("mongodb")
-const { hashPassword, initAuth } = require("./auth")
+import { connect, close } from "../db/mongo.js"
+import { loadRecipes } from "../db/api/utils.js"
+import { hashPassword, initAuth } from "./auth.js"
 
-const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:3333"
-const DB_NAME = "what2cook"
 const DEMO_ACCOUNT = {
     email: "what2cook@example.com",
     password: "what2cook",
 }
 
-const RECIPESAGE_EMAIL = process.env.RECIPESAGE_EMAIL
-const RECIPESAGE_PASSWORD = process.env.RECIPESAGE_PASSWORD
+const { RECIPESAGE_EMAIL, RECIPESAGE_PASSWORD } = process.env
 
 async function main() {
-    const mongo = new MongoClient(MONGO_URL)
-
     try {
-        await mongo.connect()
-
-        const database = mongo.db(DB_NAME)
+        const database = await connect()
         await initAuth(database)
-        const result = await database.collection("account").updateOne(
+        await database.collection("account").updateOne(
             { email: DEMO_ACCOUNT.email },
             {
                 $setOnInsert: {
@@ -29,20 +23,20 @@ async function main() {
             },
             { upsert: true },
         )
+        console.log("Demo account ready.")
 
-        if (RECIPESAGE_EMAIL && RECIPESAGE_PASSWORD) {
-            const { loadRecipes } = await import("../db/api/utils.js")
-            const recipes = await loadRecipes(RECIPESAGE_EMAIL, RECIPESAGE_PASSWORD)
-
-            const recipesCol = database.collection("recipes")
-            await recipesCol.deleteMany({})
-            if (recipes.length > 0) {
-                await recipesCol.insertMany(recipes)
-            }
+        if (!RECIPESAGE_EMAIL || !RECIPESAGE_PASSWORD) {
+            console.warn("RECIPESAGE_EMAIL / RECIPESAGE_PASSWORD not set: recipes were not loaded.")
+            return
         }
 
+        const recipes = await loadRecipes(RECIPESAGE_EMAIL, RECIPESAGE_PASSWORD)
+        const collection = database.collection("recipes")
+        await collection.deleteMany({})
+        if (recipes.length > 0) await collection.insertMany(recipes)
+        console.log(`${recipes.length} recipes loaded.`)
     } finally {
-        await mongo.close()
+        await close()
     }
 }
 
