@@ -5,14 +5,17 @@ async function main() {
     await app.whenReady()
 
     const window = new BrowserWindow({
-        width: 1000, height: 700,
+         show: false,
         titleBarStyle: 'hidden',
         titleBarOverlay: {
             symbolColor: '#FFF',
             color: '#77664F',
-            height: 10
+            height: 30
         }
     })
+
+     window.maximize();
+    window.show();
 
     window.on('closed', () => app.quit())
     window.loadFile(path.join(__dirname, "..", "index.html"))
