@@ -1,5 +1,5 @@
-const API_URL = "http://10.17.0.165:3000";
-const TOKEN_KEY = "what2cook_token";
+const API_URL = "http://10.17.0.165:3000"
+const TOKEN_KEY = "what2cook_token"
 
 const modes = {
     login: {
@@ -15,7 +15,7 @@ const modes = {
         endpoint: "/api/register",
         autocomplete: "new-password",
     },
-};
+}
 
 const TEMPLATE = `
         <h1>What2Cook</h1>
@@ -33,35 +33,35 @@ const TEMPLATE = `
                 <p class="message" role="alert"></p>
                 <button type="submit"></button>
             </form>
-        </div>`;
+        </div>`
 
-const getToken = () => localStorage.getItem(TOKEN_KEY);
+const getToken = () => localStorage.getItem(TOKEN_KEY)
 
 export async function logout() {
     try {
-        await api("/api/logout", "POST");
+        await api("/api/logout", "POST")
     } finally {
         localStorage.removeItem(TOKEN_KEY);
-        document.dispatchEvent(new Event("auth:logout"));
+        document.dispatchEvent(new Event("auth:logout"))
     }
 }
 
 export async function show(container) {
     if (getToken()) {
         try {
-            await api("/api/me");
-            loginDone();
+            await api("/api/me")
+            loginDone()
             return;
         } catch {
-            localStorage.removeItem(TOKEN_KEY);
+            localStorage.removeItem(TOKEN_KEY)
         }
     }
 
-    container.innerHTML = TEMPLATE;
-    const form = container.querySelector("form");
-    const buttonSubmitter = container.querySelector("[type=submit]");
-    const message = container.querySelector(".message");
-    const tabs = container.querySelectorAll(".tab");
+    container.innerHTML = TEMPLATE
+    const form = container.querySelector("form")
+    const buttonSubmitter = container.querySelector("[type=submit]")
+    const message = container.querySelector(".message")
+    const tabs = container.querySelectorAll(".tab")
     let mode;
 
     const setMode = (name) => {
@@ -72,24 +72,24 @@ export async function show(container) {
         container.querySelector("h2").textContent = mode.title;
         buttonSubmitter.textContent = mode.button;
         form.password.autocomplete = mode.autocomplete;
-        message.textContent = "";
+        message.textContent = ""
     };
 
     tabs.forEach((tab) =>
         tab.addEventListener("click", () => {
-            setMode(tab.dataset.mode);
-            form.email.focus();
+            setMode(tab.dataset.mode)
+            form.email.focus()
         }),
-    );
+    )
 
     form.addEventListener("submit", async (event) => {
-        event.preventDefault();
+        event.preventDefault()
 
-        const email = form.email.value.trim();
-        const password = form.password.value;
+        const email = form.email.value.trim()
+        const password = form.password.value
 
         if (!email || !password) {
-            message.textContent = "Enter your email and password.";
+            message.textContent = "Enter your email and password."
             return;
         }
 
@@ -97,35 +97,35 @@ export async function show(container) {
         try {
             const session = await api(mode.endpoint, "POST", {
                 email, password
-            });
-            localStorage.setItem(TOKEN_KEY, session.token);
-            container.innerHTML = "";
-            loginDone();
+            })
+            localStorage.setItem(TOKEN_KEY, session.token)
+            container.innerHTML = ""
+            loginDone()
         } catch (error) {
-            message.textContent = error.message;
+            message.textContent = error.message
         } finally {
-            buttonSubmitter.disabled = false;
+            buttonSubmitter.disabled = false
         }
-    });
+    })
 
-    setMode("login");
+    setMode("login")
 }
 
 export async function api(path, method = "GET", body) {
-    const headers = { "Content-Type": "application/json" };
+    const headers = { "Content-Type": "application/json" }
     if (getToken()) headers.Authorization = "Bearer " + getToken();
 
     const response = await fetch(API_URL + path, {
         method,
         headers,
         body: body ? JSON.stringify(body) : undefined,
-    });
+    })
 
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || "Server error.");
-    return data;
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok) throw new Error(data.error || "Server error.")
+    return data
 }
 
 function loginDone() {
-    document.dispatchEvent(new Event("auth:success"));
+    document.dispatchEvent(new Event("auth:success"))
 }

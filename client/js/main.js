@@ -122,14 +122,12 @@ function bindViewEvents() {
 
 function mountIngredients() {
     mainView.innerHTML = ingredientsHTML;
-    document.title = "Ingredients Page";
     bindViewEvents();
     mostrarIngredientes();
 }
 
 function mountRecipes() {
     mainView.innerHTML = recipesHTML;
-    document.title = "Recipes Page";
     bindViewEvents();
     initCalendar();
 }
