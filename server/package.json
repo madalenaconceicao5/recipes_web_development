@@ -2,6 +2,7 @@
     "name": "what2cook-server",
     "version": "1.0.0",
     "private": true,
+    "type": "module",
     "scripts": {
         "start": "node js/server.js",
         "seed": "node js/init.js"
