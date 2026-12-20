@@ -39,10 +39,7 @@ body {
 		border-style: solid;
 		border-radius: 0 2vw 2vw 0;
 		padding: 1vw;
-
-		p {
-			margin: 0;
-		}
+		text-decoration: none;
 	}
 
 	#stateIngredients {
