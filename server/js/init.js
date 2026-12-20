@@ -1,5 +1,5 @@
-const { MongoClient } = require("mongodb")
-const { hashPassword, initAuth } = require("./auth")
+import { MongoClient } from "mongodb"
+import { hashPassword, initAuth } from "./auth.js"
 
 const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:3333"
 const DB_NAME = "what2cook"

@@ -1,4 +1,4 @@
-const crypto = require("crypto")
+import crypto from "crypto"
 
 const hash = (value) =>
     crypto.createHash("sha256").update(value).digest("hex")
@@ -153,4 +153,4 @@ function send(response, status, body) {
     response.end(JSON.stringify(body))
 }
 
-module.exports = { initAuth, handleAuth, userFromRequest, hashPassword }
+export { initAuth, handleAuth, userFromRequest, hashPassword }

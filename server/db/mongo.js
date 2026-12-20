@@ -1,5 +1,5 @@
 import mongodb from 'mongodb'
-import auth from '../js/auth.js'
+import { hashPassword } from '../js/auth.js'
 
 const DB = 'what2cook'
 const client = new mongodb.MongoClient('mongodb://localhost:3333')
@@ -25,7 +25,7 @@ export async function populate() {
     await accounts.deleteMany({})
     await accounts.insertOne({
         email: 'what2cook@example.com',
-        password: await auth.hashPassword('what2cook'),
+        password: hashPassword('what2cook'),
     })
     return
 }

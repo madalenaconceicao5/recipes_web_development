@@ -1,10 +1,10 @@
-const http = require("http");
-const { initAuth, handleAuth } = require("./auth")
+import http from "http"
+import { initAuth, handleAuth } from "./auth.js"
+import { connect } from "../db/mongo.js"
 
 const PORT = 3000;
 
 async function main() {
-    const { connect } = await import("../db/mongo.js")
     const database = await connect();
     await initAuth(database);
 
