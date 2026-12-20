@@ -9,10 +9,13 @@
 }
 
 body {
+	font-family: "Itim", cursive;
+}
+
+#main-view:not([hidden]) {
 	display: grid;
 	grid-template-columns: auto 1fr auto;
 	gap: 1vw;
-	font-family: "Itim", cursive;
 }
 
 .button {
@@ -144,6 +147,7 @@ body {
 			#cardDivIngredients {
 				display: flex;
 				flex-direction: row;
+				flex-wrap: wrap;
 				gap: 1vw;
 
 				.cardIngredients {
@@ -171,7 +175,7 @@ body {
 				font-family: "Itim", cursive;
 			}
 
-			#rings {
+			.rings {
 				position: absolute;
 				top: -1.2vh;
 				height: 2vh;
@@ -194,7 +198,7 @@ body {
 
 #createRecipesButton {
 	background-color: var(--recipes-color);
-	color: var(--typhography);
+	color: var(--typography);
 	position: absolute;
 	bottom: 2vh;
 	right: 2vh;
@@ -206,7 +210,7 @@ body {
 	display: flex;
 	flex-direction: column;
 	gap: 2vh;
-	width: 49vw;
+	width: 45vw;
 
 	#calendarHeader {
 		width: auto;

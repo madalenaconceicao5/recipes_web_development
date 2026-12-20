@@ -1,11 +1,14 @@
 import { show, logout } from "./auth.js";
+import { mostrarIngredientes } from "./ingredients.js";
+import { initCalendar } from "./calendar.js";
+import { initSelection } from "./geral.js";
 
 const authView = document.getElementById("auth-view");
 const mainView = document.getElementById("main-view");
 
 const ingredientsHTML = ` <div id="state">
-        <a id="stateRecipes" class="button" href="recipes.html">Recipes</a>
-        <a id="stateIngredients" class="button selected" href="ingredients.html">Ingredients</a>
+        <a id="stateRecipes" class="button" href="#">Recipes</a>
+        <a id="stateIngredients" class="button selected" href="#">Ingredients</a>
     </div>
 
     <div id="mainColumn">
@@ -28,15 +31,13 @@ const ingredientsHTML = ` <div id="state">
             </div>
         </div>
         <div id="fade"></div>
-        <a id="createRecipesButton" class="button" href="recipes.html">Create recipes</a>
-    </div>
-    <script src="js/ingredients.js"></script>
-    <script src="js/geral.js"></script>`
+        <a id="createRecipesButton" class="button" href="#">Create recipes</a>
+    </div>`;
 
 
 const recipesHTML = `<div id="state">
-        <a id="stateRecipes" class="button selected" href="recipes.html">Recipes</a>
-        <a id="stateIngredients" class="button" href="ingredients.html">Ingredients</a>
+        <a id="stateRecipes" class="button selected" href="#">Recipes</a>
+        <a id="stateIngredients" class="button" href="#">Ingredients</a>
     </div>
 
     <div id="mainColumn" style="width: 43vw; padding-right: 0.5vw; border-right: 0.5vw solid var(--logout);">
@@ -57,33 +58,27 @@ const recipesHTML = `<div id="state">
 
                 <div id="cardDivRecipes">
                     <button class="cardRecipes card">
-                        <img id="rings" src="webp/rings_recipes.webp">
-                        <img src="" alt="">
+                        <img class="rings" src="webp/rings_recipes.webp" alt="">
                         <p class="recipeName">name</p>
                     </button>
                     <button class="cardRecipes card">
-                        <img id="rings" src="webp/rings_recipes.webp">
-                        <img src="" alt="">
+                        <img class="rings" src="webp/rings_recipes.webp" alt="">
                         <p class="recipeName">name</p>
                     </button>
                     <button class="cardRecipes card">
-                        <img id="rings" src="webp/rings_recipes.webp">
-                        <img src="" alt="">
+                        <img class="rings" src="webp/rings_recipes.webp" alt="">
                         <p class="recipeName">name</p>
                     </button>
                     <button class="cardRecipes card">
-                        <img id="rings" src="webp/rings_recipes.webp">
-                        <img src="" alt="">
+                        <img class="rings" src="webp/rings_recipes.webp" alt="">
                         <p class="recipeName">name</p>
                     </button>
                     <button class="cardRecipes card">
-                        <img id="rings" src="webp/rings_recipes.webp">
-                        <img src="" alt="">
+                        <img class="rings" src="webp/rings_recipes.webp" alt="">
                         <p class="recipeName">name</p>
                     </button>
                     <button class="cardRecipes card">
-                        <img id="rings" src="webp/rings_recipes.webp">
-                        <img src="" alt="">
+                        <img class="rings" src="webp/rings_recipes.webp" alt="">
                         <p class="recipeName">name</p>
                     </button>
                 </div>
@@ -102,9 +97,7 @@ const recipesHTML = `<div id="state">
         </div>
         <div id="calendarDays">
         </div>
-    </div>
-    <script src="js/geral.js"></script>
-    <script src="js/calendar.js"></script>`
+    </div>`;
 
 function bindViewEvents() {
     document.getElementById("logout")?.addEventListener("click", () => {
@@ -131,19 +124,20 @@ function mountIngredients() {
     mainView.innerHTML = ingredientsHTML;
     document.title = "Ingredients Page";
     bindViewEvents();
+    mostrarIngredientes();
 }
 
 function mountRecipes() {
     mainView.innerHTML = recipesHTML;
     document.title = "Recipes Page";
     bindViewEvents();
+    initCalendar();
 }
 
-document.addEventListener("auth:success", (event) => {
+document.addEventListener("auth:success", () => {
     authView.hidden = true;
     mainView.hidden = false;
     mountIngredients();
-    document.getElementById("welcome").textContent = "Hello, " + event.detail.email + "!";
 });
 
 document.addEventListener("auth:logout", () => {
@@ -153,4 +147,5 @@ document.addEventListener("auth:logout", () => {
     show(authView);
 });
 
+initSelection(mainView);
 show(authView);

@@ -18,6 +18,7 @@ const modes = {
 };
 
 const TEMPLATE = `
+        <h1>What2Cook</h1>
         <div class="auth">
             <div class="tabs">
                 <button class="tab" data-mode="login">Login</button>
@@ -34,7 +35,7 @@ const TEMPLATE = `
             </form>
         </div>`;
 
-export const getToken = () => localStorage.getItem(TOKEN_KEY);
+const getToken = () => localStorage.getItem(TOKEN_KEY);
 
 export async function logout() {
     try {
@@ -48,8 +49,8 @@ export async function logout() {
 export async function show(container) {
     if (getToken()) {
         try {
-            const user = await api("/api/me");
-            loginDone(user.email);
+            await api("/api/me");
+            loginDone();
             return;
         } catch {
             localStorage.removeItem(TOKEN_KEY);
@@ -99,7 +100,7 @@ export async function show(container) {
             });
             localStorage.setItem(TOKEN_KEY, session.token);
             container.innerHTML = "";
-            loginDone(session.email);
+            loginDone();
         } catch (error) {
             message.textContent = error.message;
         } finally {
@@ -110,7 +111,7 @@ export async function show(container) {
     setMode("login");
 }
 
-async function api(path, method = "GET", body) {
+export async function api(path, method = "GET", body) {
     const headers = { "Content-Type": "application/json" };
     if (getToken()) headers.Authorization = "Bearer " + getToken();
 
@@ -125,8 +126,6 @@ async function api(path, method = "GET", body) {
     return data;
 }
 
-function loginDone(email) {
-    document.dispatchEvent(
-        new CustomEvent("auth:success", { detail: { email } }),
-    );
+function loginDone() {
+    document.dispatchEvent(new Event("auth:success"));
 }

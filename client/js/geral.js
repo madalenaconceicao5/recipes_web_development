@@ -1,18 +1,6 @@
-const filters = document.querySelectorAll(".filter")
-const cards = document.querySelectorAll(".card")
-
-function main() {
-    for (const filter of filters) {
-        filter.addEventListener("click", () => {
-            filter.classList.toggle("selected")
-        })
-    }
-
-    for (const card of cards) {
-        card.addEventListener("click", () => {
-            card.classList.toggle("selected")
-        })
-    }
+// One listener on the container also covers cards that are added later.
+export function initSelection(container) {
+    container.addEventListener("click", (event) => {
+        event.target.closest(".filter, .card")?.classList.toggle("selected")
+    })
 }
-
-main()

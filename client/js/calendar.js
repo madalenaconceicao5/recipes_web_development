@@ -1,81 +1,57 @@
-const monthName = document.getElementById("monthName")
-const monthYear = document.getElementById("monthYear")
-const arrowBack = document.getElementById("arrowBack")
-const arrowFront = document.getElementById("arrowFront")
-const calendarDays = document.getElementById("calendarDays")
 const monthNames = [
     "january", "february", "march", "april",
     "may", "june", "july", "august",
     "september", "october", "november", "december"
 ]
-const now = new Date()
-const currentDay = now.getDate()
-const currentMonth = now.getMonth()
-const currentYear = now.getFullYear()
 
-let month = currentMonth
-let year = currentYear
-let initialMonth
-let nextMonth
-let monthTotalDays
-let daysArray
+// Called each time the recipes page is shown, because its HTML is created again.
+export function initCalendar() {
+    const monthName = document.getElementById("monthName")
+    const monthYear = document.getElementById("monthYear")
+    const arrowBack = document.getElementById("arrowBack")
+    const arrowFront = document.getElementById("arrowFront")
+    const calendarDays = document.getElementById("calendarDays")
 
+    const now = new Date()
+    const currentDay = now.getDate()
+    const currentMonth = now.getMonth()
+    const currentYear = now.getFullYear()
 
-async function main() {
+    let month = currentMonth
+    let year = currentYear
+
+    const isCurrentMonth = () => month === currentMonth && year === currentYear
 
     function updateCalendar() {
-        if (monthName && monthYear) {
-            monthName.textContent = monthNames[month]
-            monthYear.textContent = year
-        }
+        monthName.textContent = monthNames[month]
+        monthYear.textContent = year
+        arrowBack.style.opacity = isCurrentMonth() ? "0" : "1"
 
-        initialMonth = new Date(year, month, 1)
-        nextMonth = new Date(year, month + 1, 1)
-        monthTotalDays = new Date(year, month + 1, 0).getDate()
-
-        daysArray = []
-        /*ver se posso ter 2 vezes day neste tipo de iteracao !!!!!!!!!!!!!!!!!!!!!!!!!!!*/
+        calendarDays.innerHTML = ""
+        const monthTotalDays = new Date(year, month + 1, 0).getDate()
         for (let day = 1; day <= monthTotalDays; day++) {
-            daysArray.push(day)
-        }
+            const dayDiv = document.createElement("div")
+            dayDiv.className = "day"
 
-        if (calendarDays) {
-            calendarDays.innerHTML = ""
-            for (const day of daysArray) {
-                const dayDiv = document.createElement("div")
-                dayDiv.classList = "day"
-
-                const dayOfWeek = new Date(year, month, day).getDay()
-                if (dayOfWeek === 0 || dayOfWeek === 6) {
-                    dayDiv.style.backgroundColor = "var(--selected-card-recipe)"
-                } else {
-                    dayDiv.style.backgroundColor = "transparent"
-                }
-
-                const dayNumber = document.createElement("p")
-                dayNumber.className = "number"
-                dayNumber.textContent = day
-
-                if (day === currentDay && month === currentMonth && year === currentYear) {
-                    dayDiv.classList.add("current")
-                }
-
-                dayDiv.appendChild(dayNumber)
-                calendarDays.appendChild(dayDiv)
+            const dayOfWeek = new Date(year, month, day).getDay()
+            if (dayOfWeek === 0 || dayOfWeek === 6) {
+                dayDiv.style.backgroundColor = "var(--selected-card-recipe)"
             }
-        }
-        if (month === currentMonth && year === currentYear) {
-            arrowBack.style.opacity = "0"
+            if (day === currentDay && isCurrentMonth()) {
+                dayDiv.classList.add("current")
+            }
+
+            const dayNumber = document.createElement("p")
+            dayNumber.className = "number"
+            dayNumber.textContent = day
+
+            dayDiv.appendChild(dayNumber)
+            calendarDays.appendChild(dayDiv)
         }
     }
 
     arrowBack.addEventListener("click", () => {
-
-        if (month === currentMonth && year === currentYear) {
-            return
-        }
-
-        arrowBack.style.opacity = "1"
+        if (isCurrentMonth()) return
         month--
         if (month < 0) {
             month = 11
@@ -85,7 +61,6 @@ async function main() {
     })
 
     arrowFront.addEventListener("click", () => {
-        arrowBack.style.opacity = "100%"
         month++
         if (month > 11) {
             month = 0
@@ -96,5 +71,3 @@ async function main() {
 
     updateCalendar()
 }
-
-main()

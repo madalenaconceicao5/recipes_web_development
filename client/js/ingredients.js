@@ -1,31 +1,29 @@
+import { api } from "./auth.js";
+
 export async function mostrarIngredientes() {
     const divCartoes = document.getElementById("cardDivIngredients");
-    if (!divCartoes) return;
 
     try {
-        const resposta = await fetch("http://10.17.0.165:3000/api/ingredients");
-        if (!resposta.ok) {
-            throw new Error(`HTTP ${resposta.status}`);
+        const nomes = await api("/api/ingredients");
+
+        if (nomes.length === 0) {
+            divCartoes.textContent = "No ingredients found.";
+            return;
         }
 
-        const dados = await resposta.json();
-        const lista = Array.isArray(dados) ? dados : (dados.ingredients ?? []);
-
-        divCartoes.innerHTML = "";
-
-        for (const item of lista) {
-            const nome = typeof item === "string" ? item : (item?.name ?? String(item));
-            divCartoes.innerHTML += `
-                <button class="cardIngredients card">
-                    <img class="rings" src="webp/rings_ingredients.webp" alt="">
-                    <img src="" alt="">
-                    <p class="ingridientName">${nome}</p>
-                </button>
-            `;
-        }
+        divCartoes.replaceChildren(...nomes.map(criarCartao));
     } catch (erro) {
         console.error("Erro ao carregar ingredientes:", erro);
+        divCartoes.textContent = "Could not load the ingredients.";
     }
 }
 
-mostrarIngredientes();
+function criarCartao(nome) {
+    const cartao = document.createElement("button");
+    cartao.className = "cardIngredients card";
+    cartao.innerHTML = `
+        <img class="rings" src="webp/rings_ingredients.webp" alt="">
+        <p class="ingredientName"></p>`;
+    cartao.querySelector("p").textContent = nome;
+    return cartao;
+}
