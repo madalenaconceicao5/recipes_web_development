@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes Page</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="geral.css">
+</head>
+
+<body>
+    <div id="state">
+        <div id="stateRecipes" class="button selected">
+            <p>Recipes</p>
+        </div>
+        <div id="stateIngredients" class="button">
+            <p>Ingredients</p>
+        </div>
+    </div>
+
+    <div id="mainColumn" style="width: 43vw; padding-right: 0.5vw; border-right: 0.5vw solid var(--logout);">
+        <div id="header">
+            <p id="logo">What2Cook</p>
+            <div id="user">
+                <button id="logout" class="button">Logout</button>
+                <img id="userIcon" src="webp/user_icon.webp">
+            </div>
+        </div>
+
+        <div id="content">
+            <h1 id="title">Recipes</h1>
+            <div id="filters">
+                <button class="filterRecipe filter button">all</button>
+            </div>
+            <div id="results">
+
+                <div id="cardDivRecipes">
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
+                    <button class="cardRecipes card">
+                        <img id="rings" src="webp/rings_recipes.webp">
+                        <img src="" alt="">
+                        <p class="recipeName">name</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="fade"></div>
+    </div>
+
+    <div id="calendar">
+        <div id="calendarHeader" class="button">
+            <button id="arrowBack" class="arrow">&lt;</button>
+            <p id="monthName"></p>
+            <p id="monthYear"></p>
+            <button id="arrowFront" class="arrow">&gt;</button>
+        </div>
+        <div id="calendarDays">
+        </div>
+    </div>
+
+    <script src="geral.js"></script>
+    <script src="calendar.js"></script>
+</body>
+
+</html>

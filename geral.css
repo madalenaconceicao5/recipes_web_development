@@ -1,0 +1,259 @@
+:root {
+	--ingredients-color: #9EAFDB;
+	--recipes-color: #DBC19E;
+	--selected-card-ingredient: #E2E8F5;
+	--selected-card-recipe: #F5EDE2;
+	--typography: #000000;
+	--white-typhography: #FFFFFF;
+	--logout: #77664F;
+}
+
+body {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	gap: 1vw;
+	font-family: "Itim", cursive;
+}
+
+.button {
+	width: fit-content;
+	padding: 0.5vw 1vw;
+	color: var(--typography);
+	border-radius: 2vw;
+	border-width: 0.3vw;
+	border: none;
+	font-family: "Itim", cursive;
+}
+
+#state {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	display: flex;
+	flex-direction: row;
+	gap: 1vh;
+	align-self: flex-start;
+	margin-top: 30vh;
+
+	.button {
+		background-color: transparent;
+		border-style: solid;
+		border-radius: 0 2vw 2vw 0;
+		padding: 1vw;
+
+		p {
+			margin: 0;
+		}
+	}
+
+	#stateIngredients {
+		border-color: var(--ingredients-color);
+
+		&.selected {
+			background-color: var(--ingredients-color);
+		}
+	}
+
+	#stateRecipes {
+		border-color: var(--recipes-color);
+
+		&.selected {
+			background-color: var(--recipes-color);
+		}
+	}
+}
+
+#mainColumn {
+	position: relative;
+	height: 95vh;
+
+	#header {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+
+		p {
+			color: var(--logout);
+		}
+
+		#user {
+			display: flex;
+			flex-direction: row;
+			gap: 1vw;
+
+			#logout {
+				background-color: var(--logout);
+				color: var(--white-typhography);
+			}
+
+			#userIcon {
+				width: 3vw;
+				height: auto;
+				object-fit: contain;
+			}
+		}
+
+	}
+
+	#content {
+		display: flex;
+		flex-direction: column;
+		gap: 2vh;
+
+		#filters {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 1vw;
+
+			.filterIngredient {
+				border-style: solid;
+				background-color: transparent;
+				border-color: var(--ingredients-color);
+			}
+
+			.filterIngredient.selected {
+				background-color: var(--ingredients-color);
+			}
+
+			.filterRecipe {
+				border-style: solid;
+				background-color: transparent;
+				border-color: var(--recipes-color);
+			}
+
+			.filterRecipe.selected {
+				background-color: var(--recipes-color);
+			}
+		}
+
+		#results {
+			#cardDivRecipes {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 1vw;
+
+				.cardRecipes {
+					border-color: var(--recipes-color);
+					position: relative;
+				}
+
+				.cardRecipes.selected {
+					background-color: var(--selected-card-recipe);
+				}
+
+			}
+
+			#cardDivIngredients {
+				display: flex;
+				flex-direction: row;
+				gap: 1vw;
+
+				.cardIngredients {
+					width: 10vw;
+					border-color: var(--ingredients-color);
+					position: relative;
+				}
+
+				.cardIngredients.selected {
+					background-color: var(--selected-card-ingredient);
+				}
+
+			}
+
+			.card {
+				height: 25vh;
+				display: flex;
+				flex-direction: column;
+				gap: 1vh;
+				align-items: center;
+				border-style: solid;
+				background-color: transparent;
+				border-radius: 2vw;
+				border-width: 0.3vw;
+				font-family: "Itim", cursive;
+			}
+
+			#rings {
+				position: absolute;
+				top: -1.2vh;
+				height: 2vh;
+				width: auto;
+			}
+		}
+	}
+
+	#fade {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 22vh;
+		z-index: 900;
+		pointer-events: none;
+		background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
+	}
+}
+
+#createRecipesButton {
+	background-color: var(--recipes-color);
+	color: var(--typhography);
+	position: absolute;
+	bottom: 2vh;
+	right: 2vh;
+	text-decoration: none;
+	z-index: 999;
+}
+
+#calendar {
+	display: flex;
+	flex-direction: column;
+	gap: 2vh;
+	width: 49vw;
+
+	#calendarHeader {
+		width: auto;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		background-color: var(--recipes-color);
+
+		.arrow {
+			background-color: transparent;
+			border: none;
+		}
+
+		#arrowBack {
+			opacity: 0;
+		}
+	}
+
+	#calendarDays {
+		min-height: 85vh;
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		align-content: start;
+		gap: 1vw;
+
+		.day {
+			height: 9vh;
+			width: auto;
+			position: relative;
+			border-style: solid;
+			border-width: 0.3vw;
+			border-radius: 1.5vw;
+			border-color: var(--recipes-color);
+
+			.number {
+				position: absolute;
+				bottom: 1vh;
+				right: 0.7vw;
+				margin: 0;
+			}
+		}
+
+		.day.current {
+			border-color: var(--logout);
+		}
+	}
+}
