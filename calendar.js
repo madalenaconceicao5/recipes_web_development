@@ -3,20 +3,18 @@ const monthYear = document.getElementById("monthYear")
 const arrowBack = document.getElementById("arrowBack")
 const arrowFront = document.getElementById("arrowFront")
 const calendarDays = document.getElementById("calendarDays")
-
 const monthNames = [
     "january", "february", "march", "april",
     "may", "june", "july", "august",
     "september", "october", "november", "december"
 ]
+const now = new Date()
+const currentDay = now.getDate()
+const currentMonth = now.getMonth()
+const currentYear = now.getFullYear()
 
-let now = new Date()
-let currentDay = now.getDay()
-let currentMonth = now.getMonth()
-let currentYear = now.getFullYear()
 let month = currentMonth
 let year = currentYear
-
 let initialMonth
 let nextMonth
 let monthTotalDays
