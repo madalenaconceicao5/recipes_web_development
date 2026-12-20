@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const API_URL = "http://10.17.0.165:3000";
 const TOKEN_KEY = "what2cook_token";
 
 const modes = {

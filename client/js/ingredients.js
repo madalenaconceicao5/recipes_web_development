@@ -3,7 +3,7 @@ export async function mostrarIngredientes() {
     if (!divCartoes) return;
 
     try {
-        const resposta = await fetch("http://localhost:3000/api/ingredients");
+        const resposta = await fetch("http://10.17.0.165:3000/api/ingredients");
         if (!resposta.ok) {
             throw new Error(`HTTP ${resposta.status}`);
         }
