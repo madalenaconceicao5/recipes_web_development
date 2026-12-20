@@ -1,0 +1,7 @@
+client/package-lock.json
+client/pnpm-lock.yaml
+
+server/package-lock.json
+server/pnpm-lock.yaml
+
+node_modules/

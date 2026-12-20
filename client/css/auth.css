@@ -1,0 +1,102 @@
+.auth {
+    color: var(--card-color);
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 40px 20px 56px;
+
+    .tabs {
+        display: flex;
+        gap: 4px;
+        width: fit-content;
+        margin: 0 auto 40px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--card-color);
+    }
+
+    .tab {
+        padding: 9px 18px;
+        border: none;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-color);
+        font-size: 0.85rem;
+        cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+        background: var(--button-color);
+        color: var(--text-button-color);
+    }
+
+    .tab:focus-visible,
+    .card input:focus-visible,
+    .card button:focus-visible {
+        outline: 3px solid var(--button-color);
+        outline-offset: 2px;
+    }
+
+    .auth h2 {
+        margin: 0 0 32px;
+        text-align: center;
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 500;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        min-height: 258px;
+        padding: 34px 29px 24px;
+        border-radius: 24px;
+        background: var(--card-color);
+    }
+
+    .card label {
+        display: block;
+        margin-bottom: 24px;
+        padding-left: 7px;
+        color: var(--text-color);
+    }
+
+    .card input {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        height: 34px;
+        margin: 4px 0 0 -7px;
+        padding: 0 12px;
+        border: none;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .card button {
+        align-self: center;
+        padding: 9px 14px;
+        border: none;
+        border-radius: 999px;
+        background: var(--button-color);
+        color: #fff;
+        font-size: 0.8rem;
+        cursor: pointer;
+    }
+
+    .card button:hover:not(:disabled) {
+        background: var(--button-hover);
+    }
+
+    .card button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+    }
+
+    .message {
+        min-height: 1.2em;
+        margin: -12px 0 10px;
+        text-align: center;
+        font-size: 0.75rem;
+        color: #9b2c1f;
+    }
+}
