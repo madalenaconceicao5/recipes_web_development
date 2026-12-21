@@ -24,9 +24,9 @@ const ingredientsHTML = ` <div id="state">
         <div id="content">
             <h1 id="title">Ingredients</h1>
             <div id="filters">
-                <button class="filterIngredient filter button">meat</button>´
+                <button class="filterIngredient filter button">meat</button>
                 <button class="filterIngredient filter button">fish</button>
-                <button class="filterIngredient filter button">vegtables</button>
+                <button class="filterIngredient filter button">vegetables</button>
                 <button class="filterIngredient filter button">fruit</button>
                 <button class="filterIngredient filter button">dairy products</button>
                 <button class="filterIngredient filter button">spices</button>
