@@ -1,14 +1,11 @@
 import { api } from "./auth.js"
-import { initSelection } from "./geral.js";
 
 let allIngredients = []
 let ingredientCategories = {}
 
-const IMAGES_URL = "https://www.themealdb.com/images/ingredients/"
-
 export async function showIngredients() {
-    const divCards = document.getElementById("cardDivIngredients")
     const filterContainer = document.getElementById("filters")
+    const divCards = document.getElementById("cardDivIngredients")
 
     try {
         const names = await api("/api/ingredients")
@@ -20,12 +17,14 @@ export async function showIngredients() {
         }
 
         allIngredients = names
+        for (const n of names) {
+            const card = createCard(n)
+            divCards.appendChild(card)
+        }
         ingredientCategories = await loadCategories()
 
-        divCards.replaceChildren(...names.map(createCard))
-
+        if (!filterContainer) return
         if (filterContainer) {
-            initSelection(filterContainer)
             filterContainer.addEventListener("click", () => {
                 renderFiltered(divCards, filterContainer)
             })
@@ -37,23 +36,38 @@ export async function showIngredients() {
 }
 
 function renderFiltered(divCards, filterContainer) {
-    const selected = [...filterContainer.querySelector(".filter.selected")]
-        .map(el => el.dataset.category)
-        .filter(Boolean)
+    const selected_filters =filterContainer.querySelectorAll(".filter.selected")
+    let categories = []
 
-    if (selected.length === 0 || selected.includes("all")) {
-        divCards.replaceChildren(...allIngredients.map(createCard))
-        return
+    for (const s of selected_filters) {
+        if (s.dataset.category) {
+            categories.push(s.dataset.category)
+        }
     }
 
-    const filtered = allIngredients.filter(name => selected.some(cat => categoriesMap[name] || []).includes(cat))
+    const cards = divCards.querySelectorAll(".card")
 
-    if (filtered.length === 0) {
-        divCards.textContent = "No ingredients found."
-        return
+    for (const card of cards) {
+        const name = card.querySelector(".ingredientName").textContent.trim()
+        const category = ingredientCategories[name] || []
+
+        if (categories.length === 0 || categories.includes("all")) {
+            card.style.display = ""
+        } else {
+            let found = false
+            for (const chosen of categories) {
+                if (category.includes(chosen)) {
+                    found = true
+                }
+            }
+            if (found) {
+                card.style.display = ""
+            } else {
+                card.style.display = "none"
+            }
+
+        }
     }
-
-    divCards.replaceChildren(...filtered.map(createCard))
 }
 
 function createCard(name) {
@@ -61,20 +75,12 @@ function createCard(name) {
     card.className = "cardIngredients card"
     card.innerHTML = `
         <img class="rings" src="webp/rings_ingredients.webp" alt="rings_ingredients">
-        <img class="ingredientImage" loading="lazy" alt="ingredientImage">
         <p class="ingredientName"></p>`
-
-    const image = card.querySelector(".ingredientImage")
-    image.onerror = () => { image.style.visibility = "hidden" }
-    image.src = IMAGES_URL + encodeURIComponent(name.replaceAll(" ", "_")) + "-medium.png"
-
     card.querySelector("p").textContent = name
     return card
 }
 
 async function loadCategories() {
-    const response = await fetch("server/db/api/ingredient_categories.json")
-    const ingredientCategories = await response.json()
-    return ingredientCategories
+    return api("/api/ingredient-categories")
 }
 

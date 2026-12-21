@@ -24,20 +24,21 @@ const ingredientsHTML = ` <div id="state">
         <div id="content">
             <h1 id="title">Ingredients</h1>
             <div id="filters">
-                <button class="filterIngredient filter button">meat</button>´
-                <button class="filterIngredient filter button">fish</button>
-                <button class="filterIngredient filter button">vegtables</button>
-                <button class="filterIngredient filter button">fruit</button>
-                <button class="filterIngredient filter button">dairy products</button>
-                <button class="filterIngredient filter button">spices</button>
-                <button class="filterIngredient filter button">proteins</button>
-                <button class="filterIngredient filter button">sweets</button>
-                <button class="filterIngredient filter button">carbohydrate</button>
-                <button class="filterIngredient filter button">vegan</button>
-                <button class="filterIngredient filter button">cereals</button>
-                <button class="filterIngredient filter button">fats and oils</button>
-                <button class="filterIngredient filter button">water</button>
-                <button class="filterIngredient filter button">legumes</button>
+                <button class="filterIngredient filter button" data-category="all">all</button>
+                <button class="filterIngredient filter button" data-category="meat">meat</button>
+                <button class="filterIngredient filter button" data-category="fish">fish</button>
+                <button class="filterIngredient filter button" data-category="vegetables">vegtables</button>
+                <button class="filterIngredient filter button" data-category="fruit">fruit</button>
+                <button class="filterIngredient filter button" data-category="dairy products">dairy products</button>
+                <button class="filterIngredient filter button" data-category="spices">spices</button>
+                <button class="filterIngredient filter button" data-category="proteins">proteins</button>
+                <button class="filterIngredient filter button" data-category="sweets">sweets</button>
+                <button class="filterIngredient filter button" data-category="carbohydrate">carbohydrate</button>
+                <button class="filterIngredient filter button" data-category="vegan">vegan</button>
+                <button class="filterIngredient filter button" data-category="cereals">cereals</button>
+                <button class="filterIngredient filter button" data-category="fats and oils">fats and oils</button>
+                <button class="filterIngredient filter button" data-category="water">water</button>
+                <button class="filterIngredient filter button" data-category="legumes">legumes</button>
             </div>
             <div id="results">
                 <div id="cardDivIngredients">
