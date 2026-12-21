@@ -1,15 +1,5 @@
-:root {
-	--ingredients-color: #9EAFDB;
-	--recipes-color: #DBC19E;
-	--selected-card-ingredient: #E2E8F5;
-	--selected-card-recipe: #F5EDE2;
-	--typography: #000000;
-	--white-typhography: #FFFFFF;
-	--logout: #77664F;
-}
-
 body {
-	font-family: "Itim", cursive;
+	font-family: var(--font);
 }
 
 #main-view:not([hidden]) {
@@ -21,11 +11,11 @@ body {
 .button {
 	width: fit-content;
 	padding: 0.5vw 1vw;
-	color: var(--typography);
+	color: var(--text-color-main);
 	border-radius: 2vw;
 	border-width: 0.3vw;
 	border: none;
-	font-family: "Itim", cursive;
+	font-family: var(--font);
 }
 
 #state {
@@ -73,7 +63,7 @@ body {
 		align-items: center;
 
 		p {
-			color: var(--logout);
+			color: var(--button-color);
 		}
 
 		#user {
@@ -82,8 +72,8 @@ body {
 			gap: 1vw;
 
 			#logout {
-				background-color: var(--logout);
-				color: var(--white-typhography);
+				background-color: var(--button-color);
+				color: var(--text-color-secondary);
 			}
 
 			#userIcon {
@@ -172,7 +162,7 @@ body {
 				background-color: transparent;
 				border-radius: 2vw;
 				border-width: 0.3vw;
-				font-family: "Itim", cursive;
+				font-family: inherit;
 			}
 
 			.rings {
@@ -198,7 +188,7 @@ body {
 
 #createRecipesButton {
 	background-color: var(--recipes-color);
-	color: var(--typography);
+	color: var(--text-color-main);
 	position: absolute;
 	bottom: 2vh;
 	right: 2vh;
@@ -254,7 +244,7 @@ body {
 		}
 
 		.day.current {
-			border-color: var(--logout);
+			border-color: var(--button-color);
 		}
 	}
 }

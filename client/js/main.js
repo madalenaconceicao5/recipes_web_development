@@ -40,7 +40,7 @@ const recipesHTML = `<div id="state">
         <a id="stateIngredients" class="button" href="#">Ingredients</a>
     </div>
 
-    <div id="mainColumn" style="width: 43vw; padding-right: 0.5vw; border-right: 0.5vw solid var(--logout);">
+    <div id="mainColumn" style="width: 43vw; padding-right: 0.5vw; border-right: 0.5vw solid var(--button-color);">
         <div id="header">
             <p id="logo">What2Cook</p>
             <div id="user">

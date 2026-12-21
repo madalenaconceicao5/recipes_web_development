@@ -1,5 +1,6 @@
 :root {
-    --text-color: #000000;
+    --text-color-main: #000000;
+    --text-color-secondary: #FFFFFF;
     --text-button-color: #FFF;
 
     --background-color: #ffffff;
@@ -10,4 +11,11 @@
     --button-color: #77664F;
     --button-hover: #564A39;
 
+    --ingredients-color: #9EAFDB;
+	--recipes-color: #DBC19E;
+
+	--selected-card-ingredient: #E2E8F5;
+	--selected-card-recipe: #F5EDE2;
+
+    --font: "Itim", cursive;
 }

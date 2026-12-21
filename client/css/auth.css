@@ -3,6 +3,7 @@
     max-width: 440px;
     margin: 0 auto;
     padding: 40px 20px 56px;
+    font-family: var(--font);
 
     .tabs {
         display: flex;
@@ -19,9 +20,10 @@
         border: none;
         border-radius: 999px;
         background: transparent;
-        color: var(--text-color);
+        color: var(--text-color-main);
         font-size: 0.85rem;
         cursor: pointer;
+        font-family: inherit;
     }
 
     .tab[aria-selected="true"] {
@@ -57,7 +59,7 @@
         display: block;
         margin-bottom: 24px;
         padding-left: 7px;
-        color: var(--text-color);
+        color: var(--text-color-main);
     }
 
     .card input {
@@ -81,6 +83,7 @@
         color: #fff;
         font-size: 0.8rem;
         cursor: pointer;
+        font-family: inherit;
     }
 
     .card button:hover:not(:disabled) {
