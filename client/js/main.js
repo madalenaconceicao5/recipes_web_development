@@ -27,7 +27,7 @@ const ingredientsHTML = ` <div id="state">
                 <button class="filterIngredient filter button" data-category="all">all</button>
                 <button class="filterIngredient filter button" data-category="meat">meat</button>
                 <button class="filterIngredient filter button" data-category="fish">fish</button>
-                <button class="filterIngredient filter button" data-category="vegetables">vegtables</button>
+                <button class="filterIngredient filter button" data-category="vegetables">vegetables</button>
                 <button class="filterIngredient filter button" data-category="fruit">fruit</button>
                 <button class="filterIngredient filter button" data-category="dairy products">dairy products</button>
                 <button class="filterIngredient filter button" data-category="spices">spices</button>
@@ -37,7 +37,7 @@ const ingredientsHTML = ` <div id="state">
                 <button class="filterIngredient filter button" data-category="vegan">vegan</button>
                 <button class="filterIngredient filter button" data-category="cereals">cereals</button>
                 <button class="filterIngredient filter button" data-category="fats and oils">fats and oils</button>
-                <button class="filterIngredient filter button" data-category="water">water</button>
+                <button class="filterIngredient filter button" data-category="drinks">drinks</button>
                 <button class="filterIngredient filter button" data-category="legumes">legumes</button>
             </div>
             <div id="results">

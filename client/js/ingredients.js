@@ -1,18 +1,38 @@
 import { api } from "./auth.js"
-import { ingredientCategories } from "./ingredients_categories.js"
 
-const categories = new Map(
-    Object.entries(ingredientCategories).map(([name, list]) => [name.toLowerCase(), list])
-)
+let categories = new Map()
 const IMAGES_URL = "https://www.themealdb.com/images/ingredients/"
+
+function resetFiltersToAll(filterContainer) {
+    const selectedFilter = filterContainer.querySelectorAll(".filter.selected")
+    const allFilter = filterContainer.querySelector('.filter[data-category="all"]')
+
+    for (const filter of selectedFilter) {
+        filter.classList.remove("selected")
+    }
+
+    if (allFilter) {
+        allFilter.classList.add("selected")
+    }
+}
 
 export async function showIngredients() {
     const filterContainer = document.getElementById("filters")
     const divCards = document.getElementById("cardDivIngredients")
 
     try {
-        const names = await api("/api/ingredients")
+        if (filterContainer) {
+            resetFiltersToAll(filterContainer)
+        }
+
+        const [names, ingredientCategories] = await Promise.all([
+            api("/api/ingredients"),
+            api("/api/ingredient-categories"),
+        ])
         console.log("Ingredients from /api/ingredients:", names)
+        categories = new Map(
+            Object.entries(ingredientCategories).map(([name, list]) => [name.toLowerCase(), list])
+        )
 
         if (names.length === 0) {
             divCards.textContent = "No ingredients found."
@@ -24,49 +44,29 @@ export async function showIngredients() {
             divCards.appendChild(card)
         }
 
-        if (!filterContainer) return
-        filterContainer.addEventListener("click", (event) => {
-            if (!event.target.closest(".filter")) return
-            queueMicrotask(() => renderFiltered(divCards, filterContainer))
-        })
+        applyIngredientsFilters()
+        filterContainer?.addEventListener("click", () => setTimeout(applyIngredientsFilters))
+
     } catch (error) {
         console.error("Error loading ingredients:", error)
         divCards.textContent = "Could not load the ingredients."
     }
 }
 
-function renderFiltered(divCards, filterContainer) {
-    const selectedFilters = filterContainer.querySelectorAll(".filter.selected")
-    const selectedCategories = []
-
-    for (const filter of selectedFilters) {
-        if (filter.dataset.category) {
-            selectedCategories.push(filter.dataset.category)
-        }
-    }
-
+function applyIngredientsFilters() {
+    const filterContainer = document.getElementById("filters")
+    const divCards = document.getElementById("cardDivIngredients")
     const cards = divCards.querySelectorAll(".card")
+    if (!divCards || !filterContainer) return
+
+    const selectedFilters = [...filterContainer.querySelectorAll(".filter.selected")]
+        .map((filter) => filter.dataset.category)
 
     for (const card of cards) {
         const name = card.querySelector(".ingredientName").textContent.trim()
         const category = categories.get(name.toLowerCase()) || []
-
-        if (selectedCategories.length === 0 || selectedCategories.includes("all")) {
-            card.style.display = ""
-        } else {
-            let found = false
-            for (const chosen of selectedCategories) {
-                if (category.includes(chosen)) {
-                    found = true
-                }
-            }
-            if (found) {
-                card.style.display = ""
-            } else {
-                card.style.display = "none"
-            }
-
-        }
+        const visible = selectedFilters.includes("all") || selectedFilters.some((chosen) => category.includes(chosen))
+        card.style.display = visible ? "" : "none"
     }
 }
 
