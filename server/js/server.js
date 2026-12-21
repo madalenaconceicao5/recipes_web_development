@@ -1,9 +1,29 @@
 import http from "http";
 import { connect } from "../db/mongo.js";
-import { getIngredients } from "../db/api/utils.js";
 import { initAuth, handleAuth } from "./auth.js";
 
 const PORT = process.env.PORT || 3000;
+
+const routes = {
+    "GET /api/ingredients": (url, database) =>
+        database.collection("recipes").distinct("ingredients.name"),
+
+    "GET /api/recipes": (url, database) => {
+        const wanted = (url.searchParams.get("ingredients") ?? "")
+            .split(",").map((name) => name.trim().toLowerCase()).filter(Boolean);
+        const filter = wanted.length > 0 ? { "ingredients.name": { $all: wanted } } : {};
+
+        return database.collection("recipes")
+            .find(filter, { projection: { _id: 0 } })
+            .sort({ name: 1 })
+            .toArray();
+    },
+};
+
+function send(response, status, body) {
+    response.writeHead(status, { "Content-Type": "application/json" });
+    response.end(JSON.stringify(body));
+}
 
 async function main() {
     const database = await connect();
@@ -21,28 +41,15 @@ async function main() {
         if (await handleAuth(message, response, database)) return
 
         const url = new URL(message.url, `http://${message.headers.host}`);
+        const handler = routes[`${message.method} ${url.pathname}`];
+        if (!handler) return send(response, 404, { error: "Not found." });
 
-        if (message.method === "GET" && url.pathname === "/api/ingredients") {
-            try {
-                const recipes = await database.collection("recipes").find({}).toArray();
-
-                const nomes = new Set();
-                for (const receita of recipes) {
-                    for (const item of getIngredients(receita.ingredients)) {
-                        nomes.add(item.name);
-                    }
-                }
-
-                response.writeHead(200, { "Content-Type": "application/json" });
-                return response.end(JSON.stringify([...nomes]));
-            } catch (erro) {
-                response.writeHead(500, { "Content-Type": "application/json" });
-                return response.end(JSON.stringify({ error: erro.message }));
-            }
+        try {
+            send(response, 200, await handler(url, database));
+        } catch (error) {
+            console.error(error);
+            send(response, 500, { error: "Server error." });
         }
-
-        response.writeHead(404, { "Content-Type": "application/json" })
-        response.end(JSON.stringify({ error: "Not found." }))
     }).listen(PORT, () => console.log(`http://localhost:${PORT}`))
 }
 

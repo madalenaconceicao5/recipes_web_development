@@ -7,8 +7,6 @@ const DEMO_ACCOUNT = {
     password: "what2cook",
 }
 
-const { RECIPESAGE_EMAIL, RECIPESAGE_PASSWORD } = process.env
-
 async function main() {
     try {
         const database = await connect()
@@ -25,16 +23,11 @@ async function main() {
         )
         console.log("Demo account ready.")
 
-        if (!RECIPESAGE_EMAIL || !RECIPESAGE_PASSWORD) {
-            console.warn("RECIPESAGE_EMAIL / RECIPESAGE_PASSWORD not set: recipes were not loaded.")
-            return
-        }
-
-        const recipes = await loadRecipes(RECIPESAGE_EMAIL, RECIPESAGE_PASSWORD)
+        const recipes = await loadRecipes()
         const collection = database.collection("recipes")
         await collection.deleteMany({})
         if (recipes.length > 0) await collection.insertMany(recipes)
-        console.log(`${recipes.length} recipes loaded.`)
+        console.log(`${recipes.length} recipes loaded from TheMealDB.`)
     } finally {
         await close()
     }
