@@ -24,7 +24,20 @@ const ingredientsHTML = ` <div id="state">
         <div id="content">
             <h1 id="title">Ingredients</h1>
             <div id="filters">
-                <button class="filterIngredient filter button">all</button>
+                <button class="filterIngredient filter button">meat</button>´
+                <button class="filterIngredient filter button">fish</button>
+                <button class="filterIngredient filter button">vegtables</button>
+                <button class="filterIngredient filter button">fruit</button>
+                <button class="filterIngredient filter button">dairy products</button>
+                <button class="filterIngredient filter button">spices</button>
+                <button class="filterIngredient filter button">proteins</button>
+                <button class="filterIngredient filter button">sweets</button>
+                <button class="filterIngredient filter button">carbohydrate</button>
+                <button class="filterIngredient filter button">vegan</button>
+                <button class="filterIngredient filter button">cereals</button>
+                <button class="filterIngredient filter button">fats and oils</button>
+                <button class="filterIngredient filter button">water</button>
+                <button class="filterIngredient filter button">legumes</button>
             </div>
             <div id="results">
                 <div id="cardDivIngredients">
