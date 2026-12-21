@@ -118,11 +118,13 @@ body {
 		}
 
 		#results {
+
 			#cardDivRecipes {
 				display: grid;
 				grid-template-columns: repeat(4, 1fr);
 				gap: 1vw;
 				max-height: 67vh;
+				min-height: 67vh;
 				overflow-y: auto;
 				scroll-behavior: smooth;
 
@@ -161,9 +163,10 @@ body {
 				flex-direction: row;
 				flex-wrap: wrap;
 				gap: 1vw;
-				max-height: 67vh;
+				max-height: 60vh;
 				overflow-y: auto;
 				scroll-behavior: smooth;
+
 
 				.cardIngredients {
 					width: 10vw;
@@ -235,6 +238,7 @@ body {
 	flex-direction: column;
 	gap: 2vh;
 	width: 45vw;
+	margin-right: 2vw;
 
 	#calendarHeader {
 		width: auto;
