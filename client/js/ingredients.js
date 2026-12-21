@@ -5,6 +5,7 @@ export async function showIngredients() {
 
     try {
         const names = await api("/api/ingredients");
+        console.log("Ingredientes vindos de /api/ingredients:", names);
 
         if (names.length === 0) {
             divCards.textContent = "No ingredients found.";
@@ -18,12 +19,12 @@ export async function showIngredients() {
     }
 }
 
-function createCard(nome) {
-    const card= document.createElement("button");
+function createCard(name) {
+    const card = document.createElement("button");
     card.className = "cardIngredients card";
     card.innerHTML = `
         <img class="rings" src="webp/rings_ingredients.webp" alt="">
         <p class="ingredientName"></p>`;
-    card.querySelector("p").textContent = nome;
+    card.querySelector("p").textContent = name;
     return card;
 }
