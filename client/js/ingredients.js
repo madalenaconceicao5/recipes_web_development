@@ -31,7 +31,7 @@ function createCard(name) {
 
     const image = card.querySelector(".ingredientImage")
     image.onerror = () => { image.style.visibility = "hidden" }
-    image.src = IMAGES_URL + encodeURIComponent(name.replaceAll(" ", "_")) + "-medium.png"
+    image.src = IMAGES_URL + encodeURIComponent(name.replaceAll(" ", "_")) + ".png/large"
 
     card.querySelector("p").textContent = name
     return card
