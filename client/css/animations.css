@@ -1,0 +1,53 @@
+.cardIngredients,
+.cardRecipes {
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+}
+
+.cardIngredients:hover,
+.cardRecipes:hover {
+    transform: translateY(-4px);
+}
+
+.cardIngredients:hover {
+    box-shadow: 0 8px 18px var(--ingredients-color);
+}
+
+.cardRecipes:hover {
+    box-shadow: 0 8px 18px var(--recipes-color);
+}
+
+.cardIngredients:active,
+.cardRecipes:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.button,
+.filterIngredient,
+.filterRecipe,
+.arrow,
+.day {
+    transition:
+        transform 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.cardIngredients,
+.cardRecipes {
+    animation: cardEntrance 300ms ease-out;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
