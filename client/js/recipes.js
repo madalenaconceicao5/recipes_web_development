@@ -35,5 +35,14 @@ function createCard(recipe) {
 
     card.querySelector(".recipeImage").src = recipe.image + "/large"
     card.querySelector(".recipeName").textContent = recipe.name
+
+    card.draggable = true
+    card.querySelectorAll("img").forEach((img) => img.draggable = false)
+
+    card.addEventListener("dragstart", (event) => {
+        event.dataTransfer.setData("text/plain", recipe.mealId)
+        event.dataTransfer.effectAllowed = "copy"
+    })
+
     return card
 }

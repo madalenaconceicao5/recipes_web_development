@@ -153,4 +153,4 @@ function send(response, status, body) {
     response.end(JSON.stringify(body))
 }
 
-export { initAuth, handleAuth, hashPassword }
+export { initAuth, handleAuth, hashPassword, userFromRequest, readJson, send }

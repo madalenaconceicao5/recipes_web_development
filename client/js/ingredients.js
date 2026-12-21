@@ -47,8 +47,6 @@ function filterCards(divCards, filterContainer) {
     }
 
 
-
-
 }
 
 function createCard(name) {

@@ -269,6 +269,29 @@ body {
 			border-radius: 1.5vw;
 			border-color: var(--recipes-color);
 
+			&.dragOver {
+				background-color: var(--selected-card-recipe);
+				border-style: dashed;
+			}
+
+			.dayRecipe {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				border-radius: 1vw;
+			}
+
+			.removeRecipe {
+				position: absolute;
+				top: 0.5vh;
+				right: 0.5vw;
+				border: none;
+				border-radius: 50%;
+				cursor: pointer;
+			}
+
 			.number {
 				position: absolute;
 				bottom: 1vh;
