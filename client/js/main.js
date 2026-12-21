@@ -1,5 +1,5 @@
 import { show, logout } from "./auth.js";
-import { mostrarIngredientes } from "./ingredients.js";
+import { showIngredients } from "./ingredients.js";
 import { initCalendar } from "./calendar.js";
 import { initSelection } from "./geral.js";
 
@@ -123,7 +123,7 @@ function bindViewEvents() {
 function mountIngredients() {
     mainView.innerHTML = ingredientsHTML;
     bindViewEvents();
-    mostrarIngredientes();
+    showIngredients();
 }
 
 function mountRecipes() {

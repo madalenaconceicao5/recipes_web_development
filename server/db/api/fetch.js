@@ -15,6 +15,9 @@ export async function recipeSageFetch(path, { token, method = "GET", body, ids }
     if (token) options.headers.Authorization = "Bearer " + token
 
     const response = await fetch(url, options)
-    if (!response.ok) throw new Error(`RecipeSage ${path} -> ${response.status}`)
+    if (!response.ok) {
+        const { message } = await response.json().catch(() => ({}))
+        throw new Error(`RecipeSage ${path} -> ${response.status}: ${message ?? response.statusText}`)
+    }
     return response.json()
 }
