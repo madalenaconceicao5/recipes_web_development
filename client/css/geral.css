@@ -172,6 +172,14 @@ body {
 					margin-top: 1vh;
 				}
 
+				.ingredientImage {
+					width: 85%;
+					aspect-ratio: 1;
+					margin-top: 2vh;
+					object-fit: cover;
+					border-radius: 1vw;
+				}
+
 				.cardIngredients.selected {
 					background-color: var(--selected-card-ingredient);
 				}
