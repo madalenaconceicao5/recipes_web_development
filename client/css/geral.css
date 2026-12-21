@@ -122,10 +122,14 @@ body {
 				display: grid;
 				grid-template-columns: repeat(4, 1fr);
 				gap: 1vw;
+				max-height: 67vh;
+				overflow-y: auto;
+				scroll-behavior: smooth;
 
 				.cardRecipes {
 					border-color: var(--recipes-color);
 					position: relative;
+					margin-top: 1vh;
 				}
 
 				.recipeImage {
@@ -157,11 +161,15 @@ body {
 				flex-direction: row;
 				flex-wrap: wrap;
 				gap: 1vw;
+				max-height: 67vh;
+				overflow-y: auto;
+				scroll-behavior: smooth;
 
 				.cardIngredients {
 					width: 10vw;
 					border-color: var(--ingredients-color);
 					position: relative;
+					margin-top: 1vh;
 				}
 
 				.cardIngredients.selected {
