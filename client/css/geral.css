@@ -128,6 +128,24 @@ body {
 					position: relative;
 				}
 
+				.recipeImage {
+					width: 85%;
+					aspect-ratio: 1;
+					margin-top: 2vh;
+					object-fit: cover;
+					border-radius: 1vw;
+				}
+
+				.recipeName {
+					margin: 0;
+					padding: 0 0.5vw;
+					text-align: center;
+					overflow: hidden;
+					display: -webkit-box;
+					-webkit-line-clamp: 2;
+					-webkit-box-orient: vertical;
+				}
+
 				.cardRecipes.selected {
 					background-color: var(--selected-card-recipe);
 				}

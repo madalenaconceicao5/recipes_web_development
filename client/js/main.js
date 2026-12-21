@@ -1,5 +1,6 @@
 import { show, logout } from "./auth.js";
 import { showIngredients } from "./ingredients.js";
+import { showRecipes } from "./recipes.js";
 import { initCalendar } from "./calendar.js";
 import { initSelection } from "./geral.js";
 
@@ -55,32 +56,7 @@ const recipesHTML = `<div id="state">
                 <button class="filterRecipe filter button">all</button>
             </div>
             <div id="results">
-
                 <div id="cardDivRecipes">
-                    <button class="cardRecipes card">
-                        <img class="rings" src="webp/rings_recipes.webp" alt="">
-                        <p class="recipeName">name</p>
-                    </button>
-                    <button class="cardRecipes card">
-                        <img class="rings" src="webp/rings_recipes.webp" alt="">
-                        <p class="recipeName">name</p>
-                    </button>
-                    <button class="cardRecipes card">
-                        <img class="rings" src="webp/rings_recipes.webp" alt="">
-                        <p class="recipeName">name</p>
-                    </button>
-                    <button class="cardRecipes card">
-                        <img class="rings" src="webp/rings_recipes.webp" alt="">
-                        <p class="recipeName">name</p>
-                    </button>
-                    <button class="cardRecipes card">
-                        <img class="rings" src="webp/rings_recipes.webp" alt="">
-                        <p class="recipeName">name</p>
-                    </button>
-                    <button class="cardRecipes card">
-                        <img class="rings" src="webp/rings_recipes.webp" alt="">
-                        <p class="recipeName">name</p>
-                    </button>
                 </div>
             </div>
         </div>
@@ -106,7 +82,7 @@ function bindViewEvents() {
 
     document.getElementById("createRecipesButton")?.addEventListener("click", (e) => {
         e.preventDefault();
-        mountRecipes();
+        mountRecipes(selectedIngredients());
     });
 
     document.getElementById("stateRecipes")?.addEventListener("click", (e) => {
@@ -126,10 +102,16 @@ function mountIngredients() {
     showIngredients();
 }
 
-function mountRecipes() {
+function selectedIngredients() {
+    return [...document.querySelectorAll(".cardIngredients.selected .ingredientName")]
+        .map((name) => name.textContent);
+}
+
+function mountRecipes(ingredients = []) {
     mainView.innerHTML = recipesHTML;
     bindViewEvents();
     initCalendar();
+    showRecipes(ingredients);
 }
 
 document.addEventListener("auth:success", () => {
