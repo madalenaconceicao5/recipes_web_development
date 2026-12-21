@@ -6,10 +6,21 @@ export async function showRecipes(ingredients = []) {
     divCards.textContent = "Loading recipes..."
 
     try {
-        const query = ingredients.length > 0
-            ? "?ingredients=" + encodeURIComponent(ingredients.join(","))
-            : ""
-        const recipes = await api("/api/recipes" + query)
+        //const query = ingredients.length > 0
+          //  ? "?ingredients=" + encodeURIComponent(ingredients.join(","))
+           // : ""
+        //const recipes = await api("/api/recipes" + query)
+        const allRecipes = await api("/api/recipes")
+
+        const selected = ingredients.map((i) => i.trim().toLowerCase()).filter(Boolean)
+        const recipes = selected.length > 0
+            ? allRecipes.filter((recipe) => {
+                const recipeIngs = (recipe.ingredients || []).map((i) =>
+                    (typeof i === "string" ? i : i?.name || "").trim().toLowerCase()
+                )
+                return selected.some((ing) => recipeIngs.includes(ing))
+            })
+            : allRecipes
 
         if (recipes.length === 0) {
             divCards.textContent = ingredients.length > 0
