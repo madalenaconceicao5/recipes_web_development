@@ -30,7 +30,7 @@ function createCard(recipe) {
     card.title = recipe.name
     card.innerHTML = `
         <img class="rings" src="webp/rings_recipes.webp" alt="rings_recipes">
-        <img class="recipeImage" loading="lazy" alt="">
+        <img class="recipeImage" loading="lazy" alt="recipeImage">
         <p class="recipeName"></p>`
 
     card.querySelector(".recipeImage").src = recipe.image + "/large"

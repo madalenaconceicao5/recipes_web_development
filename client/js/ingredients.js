@@ -1,5 +1,7 @@
 import { api } from "./auth.js"
 
+const IMAGES_URL = "https://www.themealdb.com/images/ingredients/"
+
 export async function showIngredients() {
     const divCards = document.getElementById("cardDivIngredients")
 
@@ -24,7 +26,13 @@ function createCard(name) {
     card.className = "cardIngredients card"
     card.innerHTML = `
         <img class="rings" src="webp/rings_ingredients.webp" alt="rings_ingredients">
+        <img class="ingredientImage" loading="lazy" alt="ingredientImage">
         <p class="ingredientName"></p>`
+
+    const image = card.querySelector(".ingredientImage")
+    image.onerror = () => { image.style.visibility = "hidden" }
+    image.src = IMAGES_URL + encodeURIComponent(name.replaceAll(" ", "_")) + "-medium.png"
+
     card.querySelector("p").textContent = name
     return card
 }
