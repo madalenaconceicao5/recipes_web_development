@@ -7,6 +7,7 @@ async function main() {
     const window = new BrowserWindow({
         show: false,
         title: "What2Cook",
+        icon: path.join(__dirname, "..", "webp", "icone.png"),
         autoHideMenuBar: true
     })
 
