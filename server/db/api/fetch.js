@@ -8,3 +8,4 @@ export async function mealDbFetch(path, params = {}) {
     if (!response.ok) throw new Error(`TheMealDB ${path} -> ${response.status} ${response.statusText}`)
     return response.json()
 }
+
