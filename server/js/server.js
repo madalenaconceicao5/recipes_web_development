@@ -1,4 +1,5 @@
 import http from "http";
+import { readFile } from "node:fs/promises";
 import { connect } from "../db/mongo.js";
 import { initAuth, handleAuth } from "./auth.js";
 
@@ -7,6 +8,12 @@ const PORT = process.env.PORT || 3000;
 const routes = {
     "GET /api/ingredients": (url, database) =>
         database.collection("recipes").distinct("ingredients.name"),
+
+    "GET /api/ingredient-categories": async () =>
+        JSON.parse(await readFile(
+            new URL("../db/api/ingredients_categories.json", import.meta.url),
+            "utf8"
+        )),
 
     "GET /api/recipes": (url, database) => {
         const wanted = (url.searchParams.get("ingredients") ?? "")
