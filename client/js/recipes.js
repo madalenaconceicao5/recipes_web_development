@@ -1,4 +1,5 @@
 import { api } from "./auth.js"
+import { openRecipe } from "./recipe_popup.js"
 
 export async function showRecipes(ingredients = []) {
     const divCards = document.getElementById("cardDivRecipes")
@@ -41,6 +42,10 @@ function createCard(recipe) {
     }, { once: true })
     image.src = recipe.image + "/large"
     card.querySelector(".recipeName").textContent = recipe.name
+
+    // o cartão fica selecionado enquanto o pop-up está aberto
+    card.addEventListener("click", () =>
+        openRecipe(recipe, () => card.classList.remove("selected")))
 
     card.draggable = true
     card.querySelectorAll("img").forEach((img) => img.draggable = false)
