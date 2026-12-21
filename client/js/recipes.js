@@ -26,14 +26,20 @@ export async function showRecipes(ingredients = []) {
 
 function createCard(recipe) {
     const card = document.createElement("button")
-    card.className = "cardRecipes card"
+    card.className = "cardRecipes card skeleton"
     card.title = recipe.name
     card.innerHTML = `
         <img class="rings" src="webp/rings_recipes.webp" alt="rings_recipes">
         <img class="recipeImage" loading="lazy" alt="recipeImage">
         <p class="recipeName"></p>`
 
-    card.querySelector(".recipeImage").src = recipe.image + "/large"
+    const image = card.querySelector(".recipeImage")
+    image.addEventListener("load", () => card.classList.remove("skeleton"), { once: true })
+    image.addEventListener("error", () => {
+        image.style.visibility = "hidden"
+        card.classList.remove("skeleton")
+    }, { once: true })
+    image.src = recipe.image + "/large"
     card.querySelector(".recipeName").textContent = recipe.name
 
     card.draggable = true

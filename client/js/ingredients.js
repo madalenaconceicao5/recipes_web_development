@@ -51,14 +51,18 @@ function filterCards(divCards, filterContainer) {
 
 function createCard(name) {
     const card = document.createElement("button")
-    card.className = "cardIngredients card"
+    card.className = "cardIngredients card skeleton"
     card.innerHTML = `
         <img class="rings" src="webp/rings_ingredients.webp" alt="rings_ingredients">
         <img class="ingredientImage" loading="lazy" alt="ingredientImage">
         <p class="ingredientName"></p>`
 
     const image = card.querySelector(".ingredientImage")
-    image.onerror = () => { image.style.visibility = "hidden" }
+    image.addEventListener("load", () => card.classList.remove("skeleton"), { once: true })
+    image.addEventListener("error", () => {
+        image.style.visibility = "hidden"
+        card.classList.remove("skeleton")
+    }, { once: true })
     image.src = IMAGES_URL + encodeURIComponent(name.replaceAll(" ", "_")) + ".png/large"
 
     card.querySelector("p").textContent = name
