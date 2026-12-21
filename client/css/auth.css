@@ -1,8 +1,20 @@
+#auth-view > h1 {
+    margin: 1.5em 0 1em calc(3vw + 1.5em); 
+    color: var(--button-color);
+    font-size: 1em;
+    font-weight: normal;
+}
+
 .auth {
     color: var(--card-color);
-    max-width: 440px;
-    margin: 0 auto;
-    padding: 40px 20px 56px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 480px;
+    margin: 0;
     font-family: var(--font);
 
     .tabs {
