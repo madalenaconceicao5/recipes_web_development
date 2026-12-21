@@ -72,7 +72,7 @@ function renderFiltered(divCards, filterContainer) {
 
 function createCard(name) {
     const card = document.createElement("button")
-    card.className = "cardIngredients card"
+    card.className = "cardIngredients card skeleton"
     card.innerHTML = `
         <img class="rings" src="webp/rings_ingredients.webp" alt="rings_ingredients">
         <p class="ingredientName"></p>`

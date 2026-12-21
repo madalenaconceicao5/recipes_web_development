@@ -2,6 +2,7 @@ import http from "http";
 import { readFile } from "node:fs/promises";
 import { connect } from "../db/mongo.js";
 import { initAuth, handleAuth } from "./auth.js";
+import { handleCalendar } from "./calendar.js";
 
 const PORT = process.env.PORT || 3000;
 
@@ -39,7 +40,8 @@ async function main() {
     http.createServer(async (message, response) => {
         response.setHeader("Access-Control-Allow-Origin", "*")
         response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization")
-        response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+
         if (message.method === "OPTIONS") {
             response.writeHead(204);
             return response.end();
@@ -48,10 +50,13 @@ async function main() {
         if (await handleAuth(message, response, database)) return
 
         const url = new URL(message.url, `http://${message.headers.host}`);
-        const handler = routes[`${message.method} ${url.pathname}`];
-        if (!handler) return send(response, 404, { error: "Not found." });
-
         try {
+            if (url.pathname === "/api/calendar") {
+                return await handleCalendar(message, response, database, url);
+            }
+
+            const handler = routes[`${message.method} ${url.pathname}`];
+            if (!handler) return send(response, 404, { error: "Not found." });
             send(response, 200, await handler(url, database));
         } catch (error) {
             console.error(error);

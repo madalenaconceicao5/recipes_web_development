@@ -1,4 +1,4 @@
-const ingredientCategories ={
+export const ingredientCategories = {
   "Chicken": ["meat", "proteins"],
   "Salmon": ["fish", "proteins"],
   "Beef": ["meat", "proteins"],
