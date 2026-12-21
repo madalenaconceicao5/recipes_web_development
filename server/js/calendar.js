@@ -16,13 +16,17 @@ export async function handleCalendar(request, response, database, url) {
         const recipe = await database.collection("recipes").findOne({ mealId: String(mealId) })
         if (!recipe) return send(response, 400, { error: "Invalid recipe." })
 
-        const entry = { date: String(date), name: recipe.name, image: recipe.image }
-        await calendar.updateOne({ userId, date: entry.date }, { $set: entry }, { upsert: true })
+        const entry = { date: String(date), mealId: recipe.mealId, name: recipe.name }
+        await calendar.updateOne({ userId, ...entry }, { $set: entry }, { upsert: true })
         return send(response, 200, entry)
     }
 
     if (request.method === "DELETE") {
-        await calendar.deleteOne({ userId, date: url.searchParams.get("date") })
+        await calendar.deleteOne({
+            userId,
+            date: url.searchParams.get("date"),
+            mealId: url.searchParams.get("mealId"),
+        })
         return send(response, 200, { ok: true })
     }
 
