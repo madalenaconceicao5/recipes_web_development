@@ -1,4 +1,5 @@
 import { api } from "./auth.js"
+import { openRecipe } from "./recipe_popup.js"
 
 const toDateKey = (year, month, day) =>
     `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
@@ -26,7 +27,7 @@ function createBar(recipe) {
     return bar
 }
 
-export function initCalendar() {
+export function initCalendar({ onOpenRecipe } = {}) {
     const monthName = document.getElementById("monthName")
     const monthYear = document.getElementById("monthYear")
     const arrowBack = document.getElementById("arrowBack")
@@ -130,15 +131,52 @@ export function initCalendar() {
     })
 
     calendarDays.addEventListener("click", async (event) => {
-        if (!event.target.closest(".removeRecipe")) return
-        const { date } = event.target.closest(".day").dataset
-        const { mealId } = event.target.closest(".dayRecipe").dataset
+        if (event.target.closest(".removeRecipe")) {
+            const { date } = event.target.closest(".day").dataset
+            const { mealId } = event.target.closest(".dayRecipe").dataset
+            try {
+                await api(`/api/calendar?date=${date}&mealId=${mealId}`, "DELETE")
+                planned = planned.filter((entry) => entry.date !== date || entry.mealId !== mealId)
+                updateCalendar()
+            } catch (error) {
+                console.error("Error removing recipe:", error)
+            }
+            return
+        }
+
+        const recipeBar = event.target.closest(".dayRecipe")
+        if (!recipeBar) return
+
+        const { date } = recipeBar.closest(".day").dataset
+        const { mealId } = recipeBar.dataset
+        const entry = planned.find((item) => item.date === date && item.mealId === mealId)
+        if (!entry) return
+
         try {
-            await api(`/api/calendar?date=${date}&mealId=${mealId}`, "DELETE")
-            planned = planned.filter((entry) => entry.date !== date || entry.mealId !== mealId)
-            updateCalendar()
+            let recipe = entry
+            if (!entry.ingredients) {
+                const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${encodeURIComponent(mealId)}`)
+                const meal = (await res.json()).meals?.[0]
+                if (!meal) return
+
+                const ingredients = []
+                for (let i = 1; i <= 20; i++) {
+                    const name = meal[`strIngredient${i}`]?.trim()
+                    const measure = meal[`strMeasure${i}`]?.trim() || ""
+                    if (name) ingredients.push({ name, measure })
+                }
+
+                recipe = {
+                    name: meal.strMeal,
+                    category: meal.strCategory,
+                    image: meal.strMealThumb,
+                    instructions: meal.strInstructions,
+                    ingredients
+                }
+            }
+            openRecipe(recipe)
         } catch (error) {
-            console.error("Error removing recipe:", error)
+            console.error("Error opening recipe:", error)
         }
     })
 
