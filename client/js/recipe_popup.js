@@ -4,45 +4,61 @@ const TOTAL_RINGS = 6
 
 const TEMPLATE = `
 	<div class="popupBook">
-		<section class="popupPage">
-			<h2 class="popupName" id="popupName"></h2>
-			<div class="popupImageContainer card skeleton">
-				<img class="popupImage" alt="">
+		<section class="page">
+			<h2 class="name" id="name"></h2>
+			<div class="imageContainer card skeleton">
+				<img class="image" alt="">
 			</div>
-			<p class="popupDescription"></p>
+			<p class="description"></p>
+			<button class="removeRecipe" type="button" hidden>Remove recipe from calendar</button>
 		</section>
 
 		<div class="popupRings" aria-hidden="true">
-			${"<span class='popupRing'></span>".repeat(TOTAL_RINGS)}
+			${"<span class='ring'></span>".repeat(TOTAL_RINGS)}
 		</div>
 
-		<section class="popupPage">
+		<section class="page">
 			<h3>Ingredients</h3>
-			<ul class="popupIngredients"></ul>
+			<ul class="ingredients"></ul>
 			<h3>Preparation</h3>
-			<ol class="popupSteps"></ol>
+			<ol class="steps"></ol>
 		</section>
 	</div>
 
-	<button class="popupClose" autofocus aria-label="Close">X</button>`
+	<button class="close">X</button>`
 
-export function openRecipe(recipe, onClose) {
+export function openRecipe(recipe, onClose, onRemoveFromCalendar) {
 	const popup = document.createElement("dialog")
 	popup.className = "recipePopup"
-	popup.setAttribute("aria-labelledby", "popupName")
+	popup.setAttribute("aria-labelledby", "name")
 	popup.innerHTML = TEMPLATE
 
-	popup.querySelector(".popupName").textContent = recipe.name
-	popup.querySelector(".popupDescription").textContent = describe(recipe)
-	popup.querySelector(".popupIngredients").append(...recipe.ingredients.map(createIngredient))
-	popup.querySelector(".popupSteps").append(...splitSteps(recipe.instructions).map(createStep))
+	popup.querySelector(".name").textContent = recipe.name
+	popup.querySelector(".description").textContent = describe(recipe)
+	popup.querySelector(".ingredients").append(...recipe.ingredients.map(createIngredient))
+	popup.querySelector(".steps").append(...splitSteps(recipe.instructions).map(createStep))
 
-	const image = popup.querySelector(".popupImage")
+	const image = popup.querySelector(".image")
 	hideOnError(image)
 	image.src = recipe.image
 	image.alt = recipe.name
 
-	popup.querySelector(".popupClose").addEventListener("click", () => popup.close())
+	const removeRecipe = popup.querySelector(".removeRecipe")
+	if (onRemoveFromCalendar) {
+		removeRecipe.hidden = false
+		removeRecipe.addEventListener("click", async () => {
+			removeRecipe.disabled = true
+			try {
+				await onRemoveFromCalendar()
+				popup.close()
+			} catch (error) {
+				console.error("Error removing recipe from calendar:", error)
+				removeRecipe.disabled = false
+			}
+		})
+	}
+
+	popup.querySelector(".close").addEventListener("click", () => popup.close())
 	popup.addEventListener("click", (event) => {
 		if (event.target === popup) popup.close()
 	})
@@ -64,20 +80,20 @@ function describe({ category }) {
 function createIngredient({ name, measure }) {
 	const item = document.createElement("li")
 	item.innerHTML = `
-		<span class="popupIngredientImage card skeleton">
+		<span class="ingredientImage card skeleton">
 			<img alt="">
 		</span>
 		<div>
-			<p class="popupIngredientName"></p>
-			<p class="popupIngredientAmount"></p>
+			<p class="ingredientName"></p>
+			<p class="ingredientAmount"></p>
 		</div>`
 
 	const image = item.querySelector("img")
 	hideOnError(image)
 	image.src = ingredientImageUrl(name, "small")
 
-	item.querySelector(".popupIngredientName").textContent = name
-	item.querySelector(".popupIngredientAmount").textContent = measure
+	item.querySelector(".ingredientName").textContent = name
+	item.querySelector(".ingredientAmount").textContent = measure
 	return item
 }
 

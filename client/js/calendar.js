@@ -174,7 +174,11 @@ export function initCalendar({ onOpenRecipe } = {}) {
 					ingredients
 				}
 			}
-			openRecipe(recipe)
+			openRecipe(recipe, undefined, async () => {
+				await api(`/api/calendar?date=${encodeURIComponent(date)}&mealId=${encodeURIComponent(mealId)}`, "DELETE")
+				planned = planned.filter((item) => item.date !== date || item.mealId !== mealId)
+				updateCalendar()
+			})
 		} catch (error) {
 			console.error("Error opening recipe:", error)
 		}
