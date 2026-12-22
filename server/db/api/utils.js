@@ -1,7 +1,7 @@
 import { mealDbFetch } from './fetch.js'
 
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'
-const MAX_INGREDIENTS = 30
+const MAX_INGREDIENTS = 20
 
 export async function loadRecipes() {
 	const recipes = []
