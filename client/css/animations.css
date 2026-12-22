@@ -8,20 +8,20 @@
 
 .cardIngredients:hover,
 .cardRecipes:hover {
-    transform: translateY(-4px);
+    transform: translateY(-0.5vw);
 }
 
 .cardIngredients:hover {
-    box-shadow: 0 8px 18px var(--ingredients-color);
+    box-shadow: 0 1vw 2vw var(--ingredients-color);
 }
 
 .cardRecipes:hover {
-    box-shadow: 0 8px 18px var(--recipes-color);
+    box-shadow: 0 1vw 2vw var(--recipes-color);
 }
 
 .cardIngredients:active,
 .cardRecipes:active {
-    transform: translateY(-1px) scale(0.98);
+    transform: translateY(-0.05vw) scale(0.98);
 }
 
 .button,
@@ -43,7 +43,7 @@
 @keyframes cardEntrance {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(1vw);
     }
 
     to {
