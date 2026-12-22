@@ -17,6 +17,8 @@ Project developed for the Web Development course.
 - Open a recipe to see its details and ingredients.
 - Personal meal calendar.
 - Drag recipes onto the calendar.
+- Open a recipe from the calendar.
+- Remove a recipe from the calendar.
 
 
 ## Run the Electron app
@@ -29,33 +31,52 @@ pnpm install
 pnpm start
 ```
 
-The app connects automatically to the live server, hosted on the university department's server, so there is no need to start MongoDB or a local server. You must be on the university network or VPN.
+The app connects automatically to the live server, hosted on the university department's server, so there is no need to start MongoDB or a local server. You must be on the university network or VPN, and you also need internet access: the recipe and ingredient images, and the recipe details opened from the calendar, are loaded directly from [TheMealDB](https://www.themealdb.com/).
 
 ## Run MongoDB and the server locally
 
-Requires Node.js 22.12 or later, pnpm and MongoDB.
+- [Node.js](https://nodejs.org/) 22.12 or later
+- [pnpm](https://pnpm.io/installation)
+- [MongoDB](https://www.mongodb.com/try/download/community)
 
-1. Start MongoDB on port 3333, replacing `/home/admin/db` with your data folder if needed:
+**1. Start MongoDB on port 3333**
 
 ```bash
 mongod --dbpath /home/admin/db --port 3333
 ```
 
-2. In another terminal, start the server:
+MongoDB keeps its data in `/home/admin/db`, replace with your data folder if needed.
+
+**2. Install the server dependencies** (in another terminal)
 
 ```bash
 cd server
-npm install
-npm run seed
-npm start
+pnpm install
+```
+**3. Load the recipes and the demo account**
+
+```bash
+pnpm run seed
 ```
 
-The API runs at `http://localhost:3000` (for example, `http://localhost:3000/api/ingredients`). The seed imports the recipes (replacing any existing ones) and creates a demo account: `what2cook@example.com`, password `what2cook`.
+The seed imports the recipes from TheMealDB, replacing any existing ones, and creates a demo account:
+
+| Email | Password |
+|---|---|
+| `what2cook@example.com` | `what2cook` |
+
+**4. Start the server** 
+
+```bash
+pnpm start
+```
+The API runs at `http://localhost:3000` (for example, http://localhost:3000/api/ingredients).
+
+To use the Electron app with the local server, set `API_URL` in `client/js/auth.js` to `http://localhost:3000`.
 
 ## Live server and API
 
 The Node.js server is hosted on the university department's server: [http://10.17.0.165:3000](http://10.17.0.165:3000). MongoDB and Node.js run in `screen` sessions on a VM on that server.
-
 
 Routes marked with * require the header `Authorization: Bearer <token>`, using the token returned by login or register.
 
@@ -72,8 +93,8 @@ Routes marked with * require the header `Authorization: Bearer <token>`, using t
 | PUT | `/api/calendar` * | Adds a recipe to a day (`{ date, mealId }`) |
 | DELETE | `/api/calendar?date=…&mealId=…` * | Removes a recipe from a day |
 
-
 The Electron app calls `/api/recipes` without `ingredients`, so it receives every recipe. It then filters them itself and shows the recipes that use at least one of the selected ingredients.
+
 ## Database
 
 MongoDB database `what2cook`, on port 3333.
@@ -91,5 +112,9 @@ Ingredients have no collection of their own: `/api/ingredients` takes the distin
 
 | Student | Work |
 |---|---|
-| Ana Oliveira | <ul><li>Electron window</li><li>Login/register screen and client authentication</li><li>MongoDB connection and seeding</li><li>Recipe import from TheMealDB</li><li>Recipe cards and pop-up</li><li>Drag and drop, and saving recipes to the calendar</li><li>Animations</li><li>Both students helped each other throughout the project</li></ul> |
+| Ana Oliveira | <ul><li>Electron window</li><li>Login/register screen and client authentication</li><li>MongoDB connection and seeding</li><li>Recipe import from TheMealDB</li><li>Recipe cards and pop-up</li><li>Drag and drop, and saving recipes to the calendar</li><li>Animations</li><li>README</li><li>Both students helped each other throughout the project</li></ul> |
 | Madalena Conceição | <ul><li>Interface design<li>Page layout and styles for the ingredients and recipes views</li><li>Calendar interface and logic (days, current day and month navigation)</li><li>Ingredient categories and filters</li><li>Recipe selection by ingredients</li><li>Organization of the client and server folders</li><li>Both students helped each other throughout the project</li></ul> |
+
+## Authors
+Ana Sofia Oliveira | 2023213477 | 2026/27
+Madalena Conceição | 2023213104 | 2026/27
