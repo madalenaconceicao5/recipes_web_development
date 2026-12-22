@@ -1,6 +1,6 @@
 # What2Cook
 
-What2Cook is a recipe finder and meal planner. Choose the ingredients you have, see the recipes you can make with them, and plan your meals on a calendar.
+What2Cook is a recipe finder and meal planner. Choose the ingredients you have, see the recipes that use them, and plan your meals on a calendar.
 
 ![What2Cook screenshot](client/webp/appReadme.png)
 
@@ -39,8 +39,6 @@ pnpm start
 
 The API runs at `http://localhost:3000` (for example, `http://localhost:3000/api/ingredients`). The seed imports the recipes (replacing any existing ones) and creates a demo account: `what2cook@example.com`, password `what2cook`.
 
-To use the Electron app with the local server, set `API_URL` in `client/js/auth.js` to `http://localhost:3000`.
-
 ## Live server and API
 
 The Node.js server is hosted on the university department's server: [http://10.17.0.165:3000](http://10.17.0.165:3000). MongoDB and Node.js run in `screen` sessions on a VM on that server.
@@ -53,7 +51,7 @@ Routes marked with * require the header `Authorization: Bearer <token>`, using t
 | POST | `/api/register` | Creates an account (`{ email, password }`) |
 | POST | `/api/login` | Logs in (`{ email, password }`) |
 | GET | `/api/me` * | Returns the logged-in user |
-| POST | `/api/logout` * | Logs out |
+| POST | `/api/logout` | Logs out: ends the session of the token sent, if any (always answers `{ ok: true }`) |
 | GET | `/api/ingredients` | Lists all ingredients |
 | GET | `/api/ingredient-categories` | Lists ingredient categories |
 | GET | `/api/recipes?ingredients=a,b` | Lists recipes that use all the given ingredients (all recipes if omitted) |
@@ -61,6 +59,8 @@ Routes marked with * require the header `Authorization: Bearer <token>`, using t
 | PUT | `/api/calendar` * | Adds a recipe to a day (`{ date, mealId }`) |
 | DELETE | `/api/calendar?date=…&mealId=…` * | Removes a recipe from a day |
 
+
+The Electron app calls `/api/recipes` without `ingredients`, so it receives every recipe. It then filters them itself and shows the recipes that use at least one of the selected ingredients.
 ## Database
 
 MongoDB database `what2cook`, on port 3333.
@@ -71,6 +71,8 @@ MongoDB database `what2cook`, on port 3333.
 | `sessions` | Active logins, each linked to an account (only the token hash is stored) |
 | `recipes` | Recipes imported from TheMealDB (name, category, origin, image, instructions and ingredients) |
 | `calendar` | Planned meals (`userId`, `date`, `mealId`, `name`) |
+
+Ingredients have no collection of their own: `/api/ingredients` takes the distinct ingredient names from `recipes`. Ingredient categories are not in the database either: they come from a static file, `server/db/api/ingredients_categories.js`.
 
 ## Who did what
 
