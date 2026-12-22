@@ -20,7 +20,7 @@ export async function showRecipes(ingredients = []) {
 
 		if (recipes.length === 0) {
 			divCards.textContent = ingredients.length > 0
-				? "No recipes use all of these ingredients: " + ingredients.join(", ") + "."
+				? "No recipes use any of these ingredients: " + ingredients.join(", ") + "."
 				: "No recipes found."
 			return
 		}
