@@ -24,10 +24,6 @@ const routes = {
 	},
 }
 
-function send(response, status, body) {
-	response.writeHead(status, { "Content-Type": "application/json" })
-	response.end(JSON.stringify(body))
-}
 
 async function main() {
 	const database = await connect()
@@ -59,6 +55,11 @@ async function main() {
 			send(response, 500, { error: "Server error." })
 		}
 	}).listen(PORT, () => console.log(`http://localhost:${PORT}`))
+}
+
+function send(response, status, body) {
+	response.writeHead(status, { "Content-Type": "application/json" })
+	response.end(JSON.stringify(body))
 }
 
 main().catch((error) => { console.error(error); process.exit(1); })
