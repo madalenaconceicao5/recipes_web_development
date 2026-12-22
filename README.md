@@ -2,9 +2,22 @@
 
 What2Cook is a recipe finder and meal planner. Choose the ingredients you have, see the recipes that use them, and plan your meals on a calendar.
 
-![What2Cook screenshot](client/webp/appReadme.png)
+![What2Cook screenshot](client/webp/what2cook.png)
 
 Project developed for the Web Development course.
+
+## Features
+
+- Sign up and log in.
+- Stay logged in between visits (the session is saved in the client).
+- Browse the list of ingredients.
+- Filter ingredients by category.
+- Select the ingredients.
+- Browse the list of recipes.
+- Open a recipe to see its details and ingredients.
+- Personal meal calendar.
+- Drag recipes onto the calendar.
+
 
 ## Run the Electron app
 
@@ -78,5 +91,5 @@ Ingredients have no collection of their own: `/api/ingredients` takes the distin
 
 | Student | Work |
 |---|---|
-| Ana Oliveira | TODO |
-| Madalena Conceição | TODO |
+| Ana Oliveira | <ul><li>Electron window</li><li>Login/register screen and client authentication</li><li>MongoDB connection and seed</li><li>Import of recipes from TheMealDB</li><li>Recipe cards and pop-up</li><li>Drag and drop, and saving recipes in the calendar</li><li>Animations</li><li>Mutual aid between the two</li></ul> |
+| Madalena Conceição | <ul><li>Page layout and styles for the ingredients and recipes views</li><li>Calendar interface and logic (days, current day and month navigation)</li><li>Ingredient categories and filters</li><li>Recipe selection by ingredients</li><li>Organization of the client and server folders</li><li>Mutual aid between the two</li></ul> |
