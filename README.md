@@ -45,9 +45,9 @@ mongod --dbpath /home/admin/db --port 3333
 
 ```bash
 cd server
-pnpm install
-pnpm run seed
-pnpm start
+npm install
+npm run seed
+npm start
 ```
 
 The API runs at `http://localhost:3000` (for example, `http://localhost:3000/api/ingredients`). The seed imports the recipes (replacing any existing ones) and creates a demo account: `what2cook@example.com`, password `what2cook`.
@@ -91,5 +91,5 @@ Ingredients have no collection of their own: `/api/ingredients` takes the distin
 
 | Student | Work |
 |---|---|
-| Ana Oliveira | <ul><li>Electron window</li><li>Login/register screen and client authentication</li><li>MongoDB connection and seed</li><li>Import of recipes from TheMealDB</li><li>Recipe cards and pop-up</li><li>Drag and drop, and saving recipes in the calendar</li><li>Animations</li><li>Mutual aid between the two</li></ul> |
-| Madalena Conceição | <ul><li>Page layout and styles for the ingredients and recipes views</li><li>Calendar interface and logic (days, current day and month navigation)</li><li>Ingredient categories and filters</li><li>Recipe selection by ingredients</li><li>Organization of the client and server folders</li><li>Mutual aid between the two</li></ul> |
+| Ana Oliveira | <ul><li>Electron window</li><li>Login/register screen and client authentication</li><li>MongoDB connection and seeding</li><li>Recipe import from TheMealDB</li><li>Recipe cards and pop-up</li><li>Drag and drop, and saving recipes to the calendar</li><li>Animations</li><li>Both students helped each other throughout the project</li></ul> |
+| Madalena Conceição | <ul><li>Interface design<li>Page layout and styles for the ingredients and recipes views</li><li>Calendar interface and logic (days, current day and month navigation)</li><li>Ingredient categories and filters</li><li>Recipe selection by ingredients</li><li>Organization of the client and server folders</li><li>Both students helped each other throughout the project</li></ul> |
