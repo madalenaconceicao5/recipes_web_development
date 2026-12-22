@@ -14,39 +14,19 @@ async function initAuth(dataBase) {
 	await dataBase.collection("account").createIndex({ email: 1 }, { unique: true })
 }
 
-async function createSession(dataBase, userId) {
-	const token = crypto.randomBytes(32).toString("hex")
+async function handleAuth(request, response, dataBase) {
+	const path = new URL(request.url, "http://localhost").pathname
+	const handler = routes[`${request.method} ${path}`]
+	if (!handler) return false
 
-	await dataBase.collection("sessions").insertOne({
-		tokenHash: hash(token),
-		userId,
-		createdAt: new Date(),
-	})
-
-	return token
-}
-
-async function userFromRequest(request, dataBase) {
-	const token = tokenFromRequest(request)
-	if (!token) return null
-
-	const session = await dataBase.collection("sessions").findOne({
-		tokenHash: hash(token),
-	})
-	if (!session) return null
-
-	return dataBase.collection("account").findOne({ _id: session.userId })
-}
-
-async function readCredentials(request) {
-	const body = await readJson(request)
-
-	return {
-		email: typeof body.email === "string"
-			? body.email.trim().toLowerCase()
-			: "",
-		password: typeof body.password === "string" ? body.password : "",
+	try {
+		await handler(request, response, dataBase)
+	} catch (error) {
+		console.error(error)
+		send(response, 400, { error: "Invalid request." })
 	}
+
+	return true
 }
 
 async function register(request, response, dataBase) {
@@ -114,19 +94,15 @@ async function logout(request, response, dataBase) {
 	send(response, 200, { ok: true })
 }
 
-async function handleAuth(request, response, dataBase) {
-	const path = new URL(request.url, "http://localhost").pathname
-	const handler = routes[`${request.method} ${path}`]
-	if (!handler) return false
+async function readCredentials(request) {
+	const body = await readJson(request)
 
-	try {
-		await handler(request, response, dataBase)
-	} catch (error) {
-		console.error(error)
-		send(response, 400, { error: "Invalid request." })
+	return {
+		email: typeof body.email === "string"
+			? body.email.trim().toLowerCase()
+			: "",
+		password: typeof body.password === "string" ? body.password : "",
 	}
-
-	return true
 }
 
 async function readJson(request) {
@@ -135,8 +111,36 @@ async function readJson(request) {
 	return JSON.parse(text || "{}")
 }
 
+function validEmail(email) {
+	return email.length <= 100 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+}
+
 function hashPassword(password) {
 	return hash(password)
+}
+
+async function createSession(dataBase, userId) {
+	const token = crypto.randomBytes(32).toString("hex")
+
+	await dataBase.collection("sessions").insertOne({
+		tokenHash: hash(token),
+		userId,
+		createdAt: new Date(),
+	})
+
+	return token
+}
+
+async function userFromRequest(request, dataBase) {
+	const token = tokenFromRequest(request)
+	if (!token) return null
+
+	const session = await dataBase.collection("sessions").findOne({
+		tokenHash: hash(token),
+	})
+	if (!session) return null
+
+	return dataBase.collection("account").findOne({ _id: session.userId })
 }
 
 function tokenFromRequest(request) {
@@ -144,9 +148,6 @@ function tokenFromRequest(request) {
 	return authorization.startsWith("Bearer ") ? authorization.slice(7) : ""
 }
 
-function validEmail(email) {
-	return email.length <= 100 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-}
 
 function send(response, status, body) {
 	response.writeHead(status, { "Content-Type": "application/json" })
