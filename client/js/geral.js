@@ -1,4 +1,3 @@
-// One listener on the container also covers cards that are added later.
 export function initSelection(container, onFilterChange = null) {
 	container.addEventListener("click", (event) => {
 		const target = event.target.closest(".filter, .card")

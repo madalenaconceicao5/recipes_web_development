@@ -37,7 +37,7 @@ function createCard(recipe) {
 	card.className = "cardRecipes card skeleton"
 	card.title = recipe.name
 	card.innerHTML = `
-		<img class="rings" src="webp/rings_recipes.webp" alt="rings_recipes">
+		<img class="rings" src="image/rings_recipes.webp" alt="rings_recipes">
 		<img class="recipeImage" loading="lazy" alt="recipeImage">
 		<p class="recipeName"></p>`
 
@@ -50,7 +50,6 @@ function createCard(recipe) {
 	image.src = recipe.image + "/large"
 	card.querySelector(".recipeName").textContent = recipe.name
 
-	// o cartão fica selecionado enquanto o pop-up está aberto
 	card.addEventListener("click", () =>
 		openRecipe(recipe, () => card.classList.remove("selected")))
 

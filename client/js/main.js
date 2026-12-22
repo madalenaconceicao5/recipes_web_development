@@ -17,7 +17,7 @@ const ingredientsHTML = ` <div id="state">
 			<p id="logo">What2Cook</p>
 			<div id="user">
 				<button id="logout" class="button">Logout</button>
-				<img id="userIcon" src="webp/user_icon.webp">
+				<img id="userIcon" src="image/user_icon.webp">
 			</div>
 		</div>
 
@@ -60,7 +60,7 @@ const recipesHTML = `<div id="state">
 			<p id="logo">What2Cook</p>
 			<div id="user">
 				<button id="logout" class="button">Logout</button>
-				<img id="userIcon" src="webp/user_icon.webp">
+				<img id="userIcon" src="image/user_icon.webp">
 			</div>
 		</div>
 
