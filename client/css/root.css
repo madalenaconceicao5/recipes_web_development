@@ -1,21 +1,21 @@
 :root {
-    --text-color-main: #000000;
-    --text-color-secondary: #FFFFFF;
-    --text-button-color: #FFF;
+	--text-color-main: #000000;
+	--text-color-secondary: #FFFFFF;
+	--text-button-color: #FFF;
 
-    --background-color: #ffffff;
+	--background-color: #ffffff;
 
-    --card-color: #DBC19E;
-    --card-radius: 18px;
+	--card-color: #DBC19E;
+	--card-radius: 18px;
 
-    --button-color: #77664F;
-    --button-hover: #564A39;
+	--button-color: #77664F;
+	--button-hover: #564A39;
 
-    --ingredients-color: #9EAFDB;
+	--ingredients-color: #9EAFDB;
 	--recipes-color: #DBC19E;
 
 	--selected-card-ingredient: #E2E8F5;
 	--selected-card-recipe: #F5EDE2;
 
-    --font: "Itim", cursive;
+	--font: "Itim", cursive;
 }
