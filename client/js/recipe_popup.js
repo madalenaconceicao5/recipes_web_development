@@ -81,12 +81,6 @@ function createIngredient({ name, measure }) {
 	return item
 }
 
-function createStep(text) {
-	const step = document.createElement("li")
-	step.textContent = text
-	return step
-}
-
 function splitSteps(instructions) {
 	const lines = (instructions ?? "")
 		.split(/\r?\n/)
@@ -97,6 +91,12 @@ function splitSteps(instructions) {
 	return lines.length === 1
 		? lines[0].split(/(?<=[.!?])\s+(?=[A-Z])/)
 		: lines
+}
+
+function createStep(text) {
+	const step = document.createElement("li")
+	step.textContent = text
+	return step
 }
 
 function hideOnError(image) {
