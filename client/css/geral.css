@@ -251,6 +251,14 @@ body {
 		.arrow {
 			background-color: transparent;
 			border: none;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+
+			img {
+				height: 1.2em;
+				width: auto;
+			}
 		}
 
 		#arrowBack {

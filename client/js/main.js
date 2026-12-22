@@ -79,10 +79,10 @@ const recipesHTML = `<div id="state">
 
 	<div id="calendar">
 		<div id="calendarHeader" class="button">
-			<button id="arrowBack" class="arrow">&lt;</button>
+			<button id="arrowBack" class="arrow"><img src="webp/arrow_left.svg" alt="Previous month"></button>
 			<p id="monthName"></p>
 			<p id="monthYear"></p>
-			<button id="arrowFront" class="arrow">&gt;</button>
+			<button id="arrowFront" class="arrow"><img src="webp/arrow_right.svg" alt="Next month"></button>
 		</div>
 		<div id="calendarDays">
 		</div>
