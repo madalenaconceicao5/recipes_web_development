@@ -41,7 +41,7 @@ export async function logout() {
     try {
         await api("/api/logout", "POST")
     } finally {
-        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(TOKEN_KEY)
         document.dispatchEvent(new Event("auth:logout"))
     }
 }
@@ -51,7 +51,7 @@ export async function show(container) {
         try {
             await api("/api/me")
             loginDone()
-            return;
+            return
         } catch {
             localStorage.removeItem(TOKEN_KEY)
         }
@@ -62,18 +62,18 @@ export async function show(container) {
     const buttonSubmitter = container.querySelector("[type=submit]")
     const message = container.querySelector(".message")
     const tabs = container.querySelectorAll(".tab")
-    let mode;
+    let mode
 
     const setMode = (name) => {
-        mode = modes[name];
+        mode = modes[name]
         tabs.forEach((tab) =>
             tab.setAttribute("aria-selected", String(tab.dataset.mode === name)),
-        );
-        container.querySelector("h2").textContent = mode.title;
-        buttonSubmitter.textContent = mode.button;
-        form.password.autocomplete = mode.autocomplete;
+        )
+        container.querySelector("h2").textContent = mode.title
+        buttonSubmitter.textContent = mode.button
+        form.password.autocomplete = mode.autocomplete
         message.textContent = ""
-    };
+    }
 
     tabs.forEach((tab) =>
         tab.addEventListener("click", () => {
@@ -90,10 +90,10 @@ export async function show(container) {
 
         if (!email || !password) {
             message.textContent = "Enter your email and password."
-            return;
+            return
         }
 
-        buttonSubmitter.disabled = true;
+        buttonSubmitter.disabled = true
         try {
             const session = await api(mode.endpoint, "POST", {
                 email, password
@@ -113,7 +113,7 @@ export async function show(container) {
 
 export async function api(path, method = "GET", body) {
     const headers = { "Content-Type": "application/json" }
-    if (getToken()) headers.Authorization = "Bearer " + getToken();
+    if (getToken()) headers.Authorization = "Bearer " + getToken()
 
     const response = await fetch(API_URL + path, {
         method,

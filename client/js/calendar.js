@@ -40,7 +40,7 @@ export function initCalendar() {
 
     let month = currentMonth
     let year = currentYear
-    let planned = [] // receitas guardadas: { date, mealId, name }
+    let planned = []
 
     const isCurrentMonth = () => month === currentMonth && year === currentYear
 
@@ -102,7 +102,7 @@ export function initCalendar() {
     calendarDays.addEventListener("dragover", (event) => {
         const day = event.target.closest(".day")
         if (!day) return
-        event.preventDefault() // sem isto, o "drop" nunca acontece
+        event.preventDefault()
         event.dataTransfer.dropEffect = "copy"
         day.classList.add("dragOver")
     })

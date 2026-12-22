@@ -1,11 +1,11 @@
-import { show, logout } from "./auth.js";
-import { showIngredients } from "./ingredients.js";
-import { showRecipes } from "./recipes.js";
-import { initCalendar } from "./calendar.js";
-import { initSelection } from "./geral.js";
+import { show, logout } from "./auth.js"
+import { showIngredients } from "./ingredients.js"
+import { showRecipes } from "./recipes.js"
+import { initCalendar } from "./calendar.js"
+import { initSelection } from "./geral.js"
 
-const authView = document.getElementById("auth-view");
-const mainView = document.getElementById("main-view");
+const authView = document.getElementById("auth-view")
+const mainView = document.getElementById("main-view")
 
 const ingredientsHTML = ` <div id="state">
         <a id="stateRecipes" class="button" href="#">Recipes</a>
@@ -47,7 +47,7 @@ const ingredientsHTML = ` <div id="state">
         </div>
         <div id="fade"></div>
         <a id="createRecipesButton" class="button" href="#">Create recipes</a>
-    </div>`;
+    </div>`
 
 
 const recipesHTML = `<div id="state">
@@ -55,7 +55,7 @@ const recipesHTML = `<div id="state">
         <a id="stateIngredients" class="button" href="#">Ingredients</a>
     </div>
 
-    <div id="mainColumn" style="width: 43vw; padding-right: 0.5vw; border-right: 0.5vw solid var(--button-color);">
+    <div id="mainColumn" style="width: 43vw padding-right: 0.5vw border-right: 0.5vw solid var(--button-color)">
         <div id="header">
             <p id="logo">What2Cook</p>
             <div id="user">
@@ -80,66 +80,66 @@ const recipesHTML = `<div id="state">
 
     <div id="calendar">
         <div id="calendarHeader" class="button">
-            <button id="arrowBack" class="arrow">&lt;</button>
+            <button id="arrowBack" class="arrow">&lt</button>
             <p id="monthName"></p>
             <p id="monthYear"></p>
-            <button id="arrowFront" class="arrow">&gt;</button>
+            <button id="arrowFront" class="arrow">&gt</button>
         </div>
         <div id="calendarDays">
         </div>
-    </div>`;
+    </div>`
 
 function bindViewEvents() {
     document.getElementById("logout")?.addEventListener("click", () => {
-        logout().catch(console.error);
-    });
+        logout().catch(console.error)
+    })
 
     document.getElementById("createRecipesButton")?.addEventListener("click", (e) => {
-        e.preventDefault();
-        mountRecipes(selectedIngredients());
-    });
+        e.preventDefault()
+        mountRecipes(selectedIngredients())
+    })
 
     document.getElementById("stateRecipes")?.addEventListener("click", (e) => {
-        e.preventDefault();
-        mountRecipes();
-    });
+        e.preventDefault()
+        mountRecipes()
+    })
 
     document.getElementById("stateIngredients")?.addEventListener("click", (e) => {
-        e.preventDefault();
-        mountIngredients();
-    });
+        e.preventDefault()
+        mountIngredients()
+    })
 }
 
 function mountIngredients() {
-    mainView.innerHTML = ingredientsHTML;
-    bindViewEvents();
-    showIngredients();
+    mainView.innerHTML = ingredientsHTML
+    bindViewEvents()
+    showIngredients()
 }
 
 function selectedIngredients() {
     return [...document.querySelectorAll(".cardIngredients.selected .ingredientName")]
-        .map((name) => name.textContent);
+        .map((name) => name.textContent)
 }
 
 function mountRecipes(ingredients = []) {
-    mainView.innerHTML = recipesHTML;
-    bindViewEvents();
-    initCalendar();
-    showRecipes(ingredients);
+    mainView.innerHTML = recipesHTML
+    bindViewEvents()
+    initCalendar()
+    showRecipes(ingredients)
 }
 
 document.addEventListener("auth:success", () => {
-    authView.hidden = true;
-    mainView.hidden = false;
-    mountIngredients();
-});
+    authView.hidden = true
+    mainView.hidden = false
+    mountIngredients()
+})
 
 document.addEventListener("auth:logout", () => {
-    mainView.hidden = true;
-    mainView.innerHTML = "";
-    authView.hidden = false;
-    show(authView);
-});
+    mainView.hidden = true
+    mainView.innerHTML = ""
+    authView.hidden = false
+    show(authView)
+})
 
-initSelection(mainView);
-show(authView);
+initSelection(mainView)
+show(authView)

@@ -55,7 +55,6 @@ export function openRecipe(recipe, onClose) {
     popup.showModal()
 }
 
-// A TheMealDB não tem descrições, por isso usamos a categoria e a origem.
 function describe({ category }) {
     return [
         category && `Category: ${category}`
