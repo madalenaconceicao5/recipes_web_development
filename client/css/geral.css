@@ -166,6 +166,7 @@ body {
 				max-height: 60vh;
 				overflow-y: auto;
 				scroll-behavior: smooth;
+				justify-content: space-between;
 
 
 				.cardIngredients {
