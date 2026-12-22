@@ -298,6 +298,7 @@ body {
 				border-radius: 1vw;
 				background-color: var(--recipes-color);
 				font-size: 1.4vh;
+				cursor: pointer;
 
 				span {
 					flex: 1;
