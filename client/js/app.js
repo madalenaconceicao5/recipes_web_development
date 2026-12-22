@@ -1,21 +1,21 @@
-const { app, BrowserWindow } = require("electron");
-const path = require("path");
+const { app, BrowserWindow } = require("electron")
+const path = require("path")
 
 async function main() {
-    await app.whenReady()
+	await app.whenReady()
 
-    const window = new BrowserWindow({
-        width: 1000, height: 700,
-        titleBarStyle: 'hidden',
-        titleBarOverlay: {
-            symbolColor: '#FFF',
-            color: '#77664F',
-            height: 10
-        }
-    })
+	const window = new BrowserWindow({
+		show: false,
+		title: "What2Cook",
+		icon: path.join(__dirname, "..", "webp", "icon.png"),
+		autoHideMenuBar: true
+	})
 
-    window.on('closed', () => app.quit())
-    window.loadFile(path.join(__dirname, "..", "index.html"))
+	window.maximize()
+	window.show()
+
+	window.on('closed', () => app.quit())
+	window.loadFile(path.join(__dirname, "..", "index.html"))
 }
 
 main()

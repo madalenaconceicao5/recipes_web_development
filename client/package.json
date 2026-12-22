@@ -1,12 +1,12 @@
 {
-    "name": "what2cook-client",
-    "version": "1.0.0",
-    "private": true,
-    "main": "js/app.js",
-    "scripts": {
-        "start": "electron ."
-    },
-    "devDependencies": {
-        "electron": "^45.7.0"
-    }
+	"name": "what2cook-client",
+	"version": "1.0.0",
+	"private": true,
+	"main": "js/app.js",
+	"scripts": {
+		"start": "electron ."
+	},
+	"devDependencies": {
+		"electron": "^45.7.0"
+	}
 }

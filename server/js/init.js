@@ -1,39 +1,39 @@
-import { MongoClient } from "mongodb"
+import { connect, close } from "../db/mongo.js"
+import { loadRecipes } from "../db/api/utils.js"
 import { hashPassword, initAuth } from "./auth.js"
 
-const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:3333"
-const DB_NAME = "what2cook"
 const DEMO_ACCOUNT = {
-    email: "what2cook@example.com",
-    password: "what2cook",
+	email: "what2cook@example.com",
+	password: "what2cook",
 }
 
 async function main() {
-    const mongo = new MongoClient(MONGO_URL)
+	try {
+		const database = await connect()
+		await initAuth(database)
+		await database.collection("account").updateOne(
+			{ email: DEMO_ACCOUNT.email },
+			{
+				$setOnInsert: {
+					email: DEMO_ACCOUNT.email,
+					password: hashPassword(DEMO_ACCOUNT.password),
+				},
+			},
+			{ upsert: true },
+		)
+		console.log("Demo account ready.")
 
-    try {
-        await mongo.connect()
-
-        const database = mongo.db(DB_NAME)
-        await initAuth(database)
-        const result = await database.collection("account").updateOne(
-            { email: DEMO_ACCOUNT.email },
-            {
-                $setOnInsert: {
-                    email: DEMO_ACCOUNT.email,
-                    password: hashPassword(DEMO_ACCOUNT.password),
-                },
-            },
-            { upsert: true },
-        )
-
-
-    } finally {
-        await mongo.close()
-    }
+		const recipes = await loadRecipes()
+		const collection = database.collection("recipes")
+		await collection.deleteMany({})
+		if (recipes.length > 0) await collection.insertMany(recipes)
+		console.log(`${recipes.length} recipes loaded from TheMealDB.`)
+	} finally {
+		await close()
+	}
 }
 
 main().catch((error) => {
-    console.error(error)
-    process.exitCode = 1
+	console.error(error)
+	process.exitCode = 1
 })

@@ -1,0 +1,141 @@
+.recipePopup {
+	width: 88vw;
+	height: 78vh;
+	padding: 0;
+	border: none;
+	border-radius: 2.5vw;
+	overflow: hidden;
+	background-color: var(--card-color);
+	font-family: var(--font);
+
+	.popupBook {
+		display: grid;
+		grid-template-columns: 1fr 9vw 1fr;
+		grid-template-rows: 100%;
+		height: 100%;
+	}
+
+	h2 {
+		margin: 0 0 2.5vh;
+		font-weight: normal;
+		text-align: center;
+		font-size: 2.6vw; 
+	}
+
+	.popupPage {
+		margin: 5vh 1vw;
+		padding: 0 2.5vw;
+		overflow-y: hidden;
+		scrollbar-width: thin;
+		scrollbar-color: rgb(255 255 255 / .7) transparent;
+	}
+
+	.popupRings + .popupPage {
+		margin-top: calc(5vh + 1.17em);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+
+		h3:first-child {
+			margin-top: 0;
+		}
+	}
+
+	.popupImageContainer {
+		position: relative;
+		width: 100%;
+		height: 36vh;
+		margin-bottom: 2.5vh;
+		overflow: hidden;
+		border-radius: 1vw;
+	}
+
+	.popupImage {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: inherit;
+	}
+
+	.popupDescription {
+		text-align: center;
+		white-space: pre-line;
+		font-size: 1.2vw;
+	}
+
+	.popupRings {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 3.5vh 0;
+	}
+
+	/* as duas bolas são o fundo; a barra é o ::before */
+	.popupRing {
+		position: relative;
+		height: 2.4vw;
+		background:
+			radial-gradient(circle closest-side, rgb(119 102 79 / .5) 96%, transparent) left / 2.4vw 2.4vw no-repeat,
+			radial-gradient(circle closest-side, rgb(119 102 79 / .5) 96%, transparent) right / 2.4vw 2.4vw no-repeat;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0.7vw 1.2vw;
+			border-radius: 1vw;
+			background-color: var(--button-color);
+		}
+	}
+
+	.popupIngredients {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.5vh 1vw;
+		margin: 0 0 2.5vh;
+		padding: 0;
+		list-style: none;
+		font-size: 1.1vw;
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 0.7vw;
+		}
+
+		.popupIngredientImage {
+			position: relative;
+			flex: 0 0 3.7vw;
+			width: 3.7vw;
+			height: 3.7vw;
+			overflow: hidden;
+		}
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+
+		p { margin: 0; }
+
+		.popupIngredientName::first-letter {
+			text-transform: uppercase;
+		}
+	}
+
+	.popupSteps {
+		padding-left: 2vw;
+		font-size: 1.1vw;
+	}
+
+	.popupClose {
+		position: absolute;
+		top: 3vh;
+		right: 2vw;
+		border: none;
+		background: none;
+		font-family: inherit;
+		font-size: 1.8vw;
+		cursor: pointer;
+	}
+}

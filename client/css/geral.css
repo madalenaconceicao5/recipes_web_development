@@ -1,28 +1,21 @@
-:root {
-	--ingredients-color: #9EAFDB;
-	--recipes-color: #DBC19E;
-	--selected-card-ingredient: #E2E8F5;
-	--selected-card-recipe: #F5EDE2;
-	--typography: #000000;
-	--white-typhography: #FFFFFF;
-	--logout: #77664F;
+body {
+	font-family: var(--font);
 }
 
-body {
+#main-view:not([hidden]) {
 	display: grid;
 	grid-template-columns: auto 1fr auto;
 	gap: 1vw;
-	font-family: "Itim", cursive;
 }
 
 .button {
 	width: fit-content;
 	padding: 0.5vw 1vw;
-	color: var(--typography);
+	color: var(--text-color-main);
 	border-radius: 2vw;
 	border-width: 0.3vw;
 	border: none;
-	font-family: "Itim", cursive;
+	font-family: var(--font);
 }
 
 #state {
@@ -70,7 +63,7 @@ body {
 		align-items: center;
 
 		p {
-			color: var(--logout);
+			color: var(--button-color);
 		}
 
 		#user {
@@ -79,8 +72,8 @@ body {
 			gap: 1vw;
 
 			#logout {
-				background-color: var(--logout);
-				color: var(--white-typhography);
+				background-color: var(--button-color);
+				color: var(--text-color-secondary);
 			}
 
 			#userIcon {
@@ -125,14 +118,38 @@ body {
 		}
 
 		#results {
+
 			#cardDivRecipes {
 				display: grid;
 				grid-template-columns: repeat(4, 1fr);
 				gap: 1vw;
+				max-height: 67vh;
+				min-height: 67vh;
+				overflow-y: auto;
+				scroll-behavior: smooth;
 
 				.cardRecipes {
 					border-color: var(--recipes-color);
 					position: relative;
+					margin-top: 1vh;
+				}
+
+				.recipeImage {
+					width: 85%;
+					aspect-ratio: 1;
+					margin-top: 2vh;
+					object-fit: cover;
+					border-radius: 1vw;
+				}
+
+				.recipeName {
+					margin: 0;
+					padding: 0 0.5vw;
+					text-align: center;
+					overflow: hidden;
+					display: -webkit-box;
+					-webkit-line-clamp: 2;
+					-webkit-box-orient: vertical;
 				}
 
 				.cardRecipes.selected {
@@ -144,12 +161,27 @@ body {
 			#cardDivIngredients {
 				display: flex;
 				flex-direction: row;
+				flex-wrap: wrap;
 				gap: 1vw;
+				max-height: 60vh;
+				overflow-y: auto;
+				scroll-behavior: smooth;
+				justify-content: flex-start;
+
 
 				.cardIngredients {
 					width: 10vw;
 					border-color: var(--ingredients-color);
 					position: relative;
+					margin-top: 1vh;
+				}
+
+				.ingredientImage {
+					width: 85%;
+					aspect-ratio: 1;
+					margin-top: 2vh;
+					object-fit: cover;
+					border-radius: 1vw;
 				}
 
 				.cardIngredients.selected {
@@ -168,10 +200,10 @@ body {
 				background-color: transparent;
 				border-radius: 2vw;
 				border-width: 0.3vw;
-				font-family: "Itim", cursive;
+				font-family: inherit;
 			}
 
-			#rings {
+			.rings {
 				position: absolute;
 				top: -1.2vh;
 				height: 2vh;
@@ -194,7 +226,7 @@ body {
 
 #createRecipesButton {
 	background-color: var(--recipes-color);
-	color: var(--typhography);
+	color: var(--text-color-main);
 	position: absolute;
 	bottom: 2vh;
 	right: 2vh;
@@ -206,7 +238,8 @@ body {
 	display: flex;
 	flex-direction: column;
 	gap: 2vh;
-	width: 49vw;
+	width: 45vw;
+	margin-right: 2vw;
 
 	#calendarHeader {
 		width: auto;
@@ -228,7 +261,7 @@ body {
 	#calendarDays {
 		min-height: 85vh;
 		display: grid;
-		grid-template-columns: repeat(5, 1fr);
+		grid-template-columns: repeat(5, minmax(0, 1fr));
 		align-content: start;
 		gap: 1vw;
 
@@ -241,6 +274,53 @@ body {
 			border-radius: 1.5vw;
 			border-color: var(--recipes-color);
 
+			&.dragOver {
+				background-color: var(--selected-card-recipe);
+				border-style: dashed;
+			}
+
+			.dayRecipes {
+				display: flex;
+				flex-direction: column;
+				gap: 0.4vh;
+				max-height: 5.5vh;
+				margin: 0.8vh 0.6vw 0;
+				overflow-y: auto;
+				scrollbar-width: none;
+			}
+
+			.dayRecipe {
+				display: flex;
+				flex-shrink: 0;
+				align-items: center;
+				height: 1.9vh;
+				padding: 0 0.5vw;
+				border-radius: 1vw;
+				background-color: var(--recipes-color);
+				font-size: 1.4vh;
+				cursor: pointer;
+
+				span {
+					flex: 1;
+					overflow: hidden;
+					white-space: nowrap;
+					text-overflow: ellipsis;
+				}
+
+				&:hover .removeRecipe {
+					opacity: 1;
+				}
+			}
+
+			.removeRecipe {
+				padding: 0;
+				border: none;
+				background: none;
+				font-size: inherit;
+				cursor: pointer;
+				opacity: 0;
+			}
+
 			.number {
 				position: absolute;
 				bottom: 1vh;
@@ -250,7 +330,7 @@ body {
 		}
 
 		.day.current {
-			border-color: var(--logout);
+			border-color: var(--button-color);
 		}
 	}
 }
