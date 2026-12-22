@@ -11,7 +11,6 @@ const TEMPLATE = `
 			</div>
 			<p class="description"></p>
 			<button class="removeRecipe" type="button" hidden>Remove recipe from calendar</button>
-			<p class="calendarMessage" role="alert" hidden></p>
 		</section>
 
 		<div class="popupRings" aria-hidden="true">
@@ -55,9 +54,6 @@ export function openRecipe(recipe, onClose, onRemoveFromCalendar) {
 			} catch (error) {
 				console.error("Error removing recipe from calendar:", error)
 				removeRecipe.disabled = false
-				const message = popup.querySelector(".calendarMessage")
-				message.textContent = "Could not remove recipe from calendar."
-				message.hidden = false
 			}
 		})
 	}
