@@ -88,6 +88,25 @@ const recipesHTML = `<div id="state">
 		</div>
 	</div>`;
 
+document.addEventListener("auth:success", () => {
+	authView.hidden = true;
+	mainView.hidden = false;
+	mountIngredients();
+});
+
+document.addEventListener("auth:logout", () => {
+	mainView.hidden = true;
+	mainView.innerHTML = "";
+	authView.hidden = false;
+	show(authView);
+});
+
+function mountIngredients() {
+	mainView.innerHTML = ingredientsHTML;
+	bindViewEvents();
+	showIngredients();
+}
+
 function bindViewEvents() {
 	document.getElementById("logout")?.addEventListener("click", () => {
 		logout().catch(console.error);
@@ -109,12 +128,6 @@ function bindViewEvents() {
 	});
 }
 
-function mountIngredients() {
-	mainView.innerHTML = ingredientsHTML;
-	bindViewEvents();
-	showIngredients();
-}
-
 function selectedIngredients() {
 	return [...document.querySelectorAll(".cardIngredients.selected .ingredientName")]
 		.map((name) => name.textContent);
@@ -126,19 +139,6 @@ function mountRecipes(ingredients = []) {
 	initCalendar();
 	showRecipes(ingredients);
 }
-
-document.addEventListener("auth:success", () => {
-	authView.hidden = true;
-	mainView.hidden = false;
-	mountIngredients();
-});
-
-document.addEventListener("auth:logout", () => {
-	mainView.hidden = true;
-	mainView.innerHTML = "";
-	authView.hidden = false;
-	show(authView);
-});
 
 initSelection(mainView);
 show(authView);

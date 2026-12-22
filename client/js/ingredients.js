@@ -3,19 +3,6 @@ import { api } from "./auth.js"
 let categories = new Map()
 const IMAGES_URL = "https://www.themealdb.com/images/ingredients/"
 
-function resetFiltersToAll(filterContainer) {
-	const selectedFilter = filterContainer.querySelectorAll(".filter.selected")
-	const allFilter = filterContainer.querySelector('.filter[data-category="all"]')
-
-	for (const filter of selectedFilter) {
-		filter.classList.remove("selected")
-	}
-
-	if (allFilter) {
-		allFilter.classList.add("selected")
-	}
-}
-
 export async function showIngredients() {
 	const filterContainer = document.getElementById("filters")
 	const divCards = document.getElementById("cardDivIngredients")
@@ -53,28 +40,18 @@ export async function showIngredients() {
 	}
 }
 
-function applyIngredientsFilters() {
-	const filterContainer = document.getElementById("filters")
-	const divCards = document.getElementById("cardDivIngredients")
-	const cards = divCards.querySelectorAll(".card")
-	if (!divCards || !filterContainer) return
 
-	const selectedFilters = [...filterContainer.querySelectorAll(".filter.selected")]
-		.map((filter) => filter.dataset.category)
+function resetFiltersToAll(filterContainer) {
+	const selectedFilter = filterContainer.querySelectorAll(".filter.selected")
+	const allFilter = filterContainer.querySelector('.filter[data-category="all"]')
 
-	for (const card of cards) {
-		const name = card.querySelector(".ingredientName").textContent.trim()
-		const category = categories.get(name.toLowerCase()) || []
-		const visible = selectedFilters.includes("all") || selectedFilters.some((chosen) => category.includes(chosen))
-		card.style.display = visible ? "" : "none"
+	for (const filter of selectedFilter) {
+		filter.classList.remove("selected")
 	}
-}
 
-export function ingredientImageUrl(name, size = "large") {
-	const imageName = name.trim().split(/\s+/)
-		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-		.join("_")
-	return `${IMAGES_URL}${encodeURIComponent(imageName)}.png/${size}`
+	if (allFilter) {
+		allFilter.classList.add("selected")
+	}
 }
 
 function createCard(name) {
@@ -97,6 +74,30 @@ function createCard(name) {
 
 	card.querySelector("p").textContent = name
 	return card
+}
+
+export function ingredientImageUrl(name, size = "large") {
+	const imageName = name.trim().split(/\s+/)
+		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+		.join("_")
+	return `${IMAGES_URL}${encodeURIComponent(imageName)}.png/${size}`
+}
+
+function applyIngredientsFilters() {
+	const filterContainer = document.getElementById("filters")
+	const divCards = document.getElementById("cardDivIngredients")
+	const cards = divCards.querySelectorAll(".card")
+	if (!divCards || !filterContainer) return
+
+	const selectedFilters = [...filterContainer.querySelectorAll(".filter.selected")]
+		.map((filter) => filter.dataset.category)
+
+	for (const card of cards) {
+		const name = card.querySelector(".ingredientName").textContent.trim()
+		const category = categories.get(name.toLowerCase()) || []
+		const visible = selectedFilters.includes("all") || selectedFilters.some((chosen) => category.includes(chosen))
+		card.style.display = visible ? "" : "none"
+	}
 }
 
 
