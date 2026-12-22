@@ -67,7 +67,6 @@ const recipesHTML = `<div id="state">
 		<div id="content">
 			<h1 id="title">Recipes</h1>
 			<div id="filters">
-				<button class="filterRecipe filter button">all</button>
 			</div>
 			<div id="results">
 				<div id="cardDivRecipes">
