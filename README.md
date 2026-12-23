@@ -2,7 +2,7 @@
 
 What2Cook is a recipe finder and meal planner. Choose the ingredients you have, see the recipes that use them, and plan your meals on a calendar.
 
-![What2Cook screenshot](client/webp/what2cook.png)
+![What2Cook screenshot](client/image/what2cook.png)
 
 Project developed for the Web Development course.
 
